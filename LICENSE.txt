@@ -1,0 +1,14 @@
+Human vs bot
+Copyright (c) 2026 the makers of Human vs bot. All rights reserved.
+
+You may download the game from its official pages and play it for free.
+Videos, streams and pictures of the game are welcome.
+
+Without written permission you may not copy, change, sell or publish the game
+or parts of it (code, drawings, texts, sounds), and you may not put it on
+another site or in another app store.
+
+Parts made by others keep their own licences:
+- Fonts Lilita One and Nunito: SIL Open Font License (see app/fonts)
+- Commentator voice: made with Kokoro-82M, Apache License 2.0
+- Electron, electron-updater and their parts: their own licences, inside the app

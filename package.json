@@ -1,0 +1,55 @@
+{
+  "name": "football-vs-bot",
+  "productName": "Human vs bot",
+  "version": "4.1.1",
+  "description": "A 2D football game: you against the bot",
+  "author": "Human vs bot",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test.js",
+    "dist": "electron-builder --win --x64 --publish never",
+    "test:accounts": "node test.js --accounts"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "game.football.vsbot",
+    "files": [
+      "main.js",
+      "preload.js",
+      "server.js",
+      "lan.js",
+      "server.json",
+      "app/**/*"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "icon": "icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "artifactName": "Human-vs-bot-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Human-vs-bot-${version}.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "ismaeil86a-lang",
+      "repo": "football-vs-bot"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  }
+}

@@ -1,0 +1,4 @@
+// drives Lan.java from the command line, for lantest.js
+import game.football.vsbot.Lan;import java.util.*;
+public class LanTest{public static void main(String[] a)throws Exception{Lan[] l=new Lan[1];l[0]=new Lan((w,d)->{System.out.println("EV "+w+" "+(d.length()>60?d.length():d));if(w.equals("text")&&d.startsWith("ping"))l[0].send("pong"+d.substring(4));if(w.equals("text")&&d.equals("big"))l[0].send(String.join("",Collections.nCopies(60000,"x")));});
+Scanner s=new Scanner(System.in);while(s.hasNextLine()){String[] c=s.nextLine().split(" ");long t=System.nanoTime();if(c[0].equals("host"))System.out.println("CODE "+l[0].host()+" "+(System.nanoTime()-t)/1000000);if(c[0].equals("join"))System.out.println("JOIN "+l[0].join(c[1]));if(c[0].equals("leave"))l[0].leave();if(c[0].equals("send"))l[0].send(c[1]);}}}

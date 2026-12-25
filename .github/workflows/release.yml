@@ -1,0 +1,70 @@
+name: Release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  android:
+    uses: ./.github/workflows/android.yml
+    secrets: inherit
+  windows:
+    needs: android
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist
+      - name: Test the built game
+        run: node test.js "dist/win-unpacked/Human vs bot.exe"
+      - name: Test a match between two games
+        run: node test.js "dist/win-unpacked/Human vs bot.exe" --lan
+      - uses: actions/download-artifact@v4
+        with:
+          name: android
+          path: dist-android
+      - name: Make the release
+        run: |
+          V="v$(node -p "require('./package.json').version")"
+          if gh release view "$V" >/dev/null 2>&1; then echo "$V is already released"; exit 0; fi
+          for f in dist-android/Human-vs-bot-*.apk; do cp "$f" "${f/Human/Football}"; done # the Android game 3.6.0 looks for the update under the old name
+          gh release create "$V" dist/*.exe dist/*.blockmap dist/latest.yml dist-android/*.apk --target "$GITHUB_SHA" --title "Human vs bot $V" --notes-file NOTES.md
+          echo "NEW=${V#v}" >> "$GITHUB_ENV"
+      - name: Test updating from an old version
+        if: env.NEW != ''
+        run: |
+          npx electron-builder --win nsis --x64 --publish never -c.extraMetadata.version=0.9.0 -c.directories.output=old
+          node test.js "dist/win-unpacked/Human vs bot.exe" --online
+          node test.js --update "old/Human-vs-bot-Setup-0.9.0.exe" "old/win-unpacked/Human vs bot.exe" "$NEW"
+  itch:
+    needs: windows
+    runs-on: ubuntu-latest
+    env:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+      ITCH_GAME: ${{ vars.ITCH_GAME }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put the release on itch.io
+        run: |
+          if [ -z "$BUTLER_API_KEY" ] || [ -z "$ITCH_GAME" ]; then echo "itch.io is not set up yet"; exit 0; fi
+          V=$(node -p "require('./package.json').version")
+          curl -fsSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default; unzip -q butler.zip -d butler; chmod +x butler/butler
+          gh release download "v$V" -D files -p 'Human-vs-bot-*.exe' -p 'Human-vs-bot-*.apk'
+          mkdir setup portable phone; mv files/*Setup*.exe setup/; mv files/*.exe portable/; mv files/*.apk phone/
+          butler/butler push app "$ITCH_GAME:html" --userversion "$V"
+          butler/butler push setup "$ITCH_GAME:windows-setup" --userversion "$V"
+          butler/butler push portable "$ITCH_GAME:windows-no-install" --userversion "$V"
+          butler/butler push phone "$ITCH_GAME:android" --userversion "$V"
