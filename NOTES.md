@@ -1,4 +1,13 @@
-**Human vs bot 4.1.1: The film, the fans and the birds**
+**Human vs bot 4.1.2: Same menu, faster online**
+
+- **The menu** keeps its size when you switch between Quick play, Career life and Online
+- **My player** (shop, locker, tasks, stats, album) is now a big button under the three pictures
+- **Online matches over a long distance** feel faster: the ball, your kick and the other player are shown where they really are. The match menu tells you how far away the other one is
+- Some bugs have been laser beamed.
+
+Both players should update to 4.1.2 for this.
+
+**New in 4.1**
 
 - **A film.** The first time you open the game, a one minute film shows you what is in it. You can skip it, or watch it again in Settings
 - **Birds.** They fly over the pitch, and sometimes they leave a present. On you, it covers a part of the screen. On the bot, it runs around blind and wipes its face
