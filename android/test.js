@@ -13,7 +13,7 @@ async function open() {
       const page = (await (await fetch('http://127.0.0.1:9555/json')).json()).find(t => t.type === 'page' && t.url.includes('index.html'));
       const ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
       run = js => new Promise((r, j) => { const t = setTimeout(() => j(Error('no answer to ' + js.slice(0, 90))), 30000); ws.onclose = () => { clearTimeout(t); j(Error('the page went away at ' + js.slice(0, 90))); }; ws.onmessage = m => { clearTimeout(t); const x = JSON.parse(m.data).result; x?.exceptionDetails ? j(Error(x.exceptionDetails.exception?.description || 'page error')) : r(x?.result?.value); }; ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression: js, returnByValue: true, awaitPromise: true } })); });
-      if (await run('!!window.footballTest')) { if (await run('!!footballTest.film')) { shot('film'); left = Math.max(0, Math.max(...out('shell', 'wm', 'size').match(/\d+/g).map(Number)) - await run('Math.round(innerWidth*devicePixelRatio)')); await tap('#filmx'); check(await run('!footballTest.film'), 'the opening film shows and Skip closes it'); } return; }
+      if (await run('!!window.footballTest')) { await wait(700); left = Math.max(0, Math.max(...out('shell', 'wm', 'size').match(/\d+/g).map(Number)) - await run('Math.round(innerWidth*devicePixelRatio)')); return; }
     } catch {}
   }
   throw Error('the game did not start\n' + out('logcat', '-d', '-t', '200'));
@@ -66,7 +66,7 @@ const back = async () => { adb('shell', 'input', 'keyevent', '4'); await wait(12
     lan.leave(); await until('!document.getElementById("lanp").hidden', 'the phone notices that the friend left'); await run('document.getElementById("lanx").click()');
   }
   if (process.argv[4]) { // an update: found, downloaded and installed over this one
-    const news = require('http').createServer((q, s) => { if (q.url === '/news') { s.setHeader('access-control-allow-origin', '*'); s.end(JSON.stringify({ tag_name: 'v99.0.0', assets: [{ name: 'Human-vs-bot-99.0.0.apk' }] })); } else { const d = fs.readFileSync(process.argv[4]); s.setHeader('content-length', d.length); s.end(d); } }).listen(8155);
+    const news = require('http').createServer((q, s) => { if (q.url === '/news') { s.setHeader('access-control-allow-origin', '*'); s.end(JSON.stringify({ tag_name: 'v99.0.0', assets: [{ name: 'Rusty-Striker-99.0.0.apk' }] })); } else { const d = fs.readFileSync(process.argv[4]); s.setHeader('content-length', d.length); s.end(d); } }).listen(8155);
     adb('reverse', 'tcp:8155', 'tcp:8155'); adb('shell', 'appops', 'set', A, 'REQUEST_INSTALL_PACKAGES', 'allow'); await run("window.fvbNews='http://127.0.0.1:8155/news';window.fvbFile='http://127.0.0.1:8155/apk'"); const st = 'document.getElementById("ups").textContent';
     await tap('#set1'); await tap('#upd'); await until(`/99.0.0 is out/.test(${st})`, 'the game finds a new version'); await tap('#upd'); await until(`/Downloaded/.test(${st})`, 'it downloads', 60); await tap('#upd');
     let box = ''; for (let i = 0; i < 30 && !box; i++) { await wait(1500); try { box = out('shell', 'uiautomator dump /sdcard/w.xml >/dev/null; cat /sdcard/w.xml').match(/text="(?:Update|UPDATE|Install|INSTALL)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/) || ''; } catch {} }

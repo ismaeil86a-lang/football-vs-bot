@@ -1,6 +1,6 @@
-# Human vs bot
+# Rusty Striker
 
-A 2D side-view football game for Windows and Android: you against the bot (it was called Football vs bot until 3.6.0), matches of 30, 60 or 90 seconds, six levels, Career life, and online matches against real players.
+A 2D side-view football game for Windows and Android: you against the bot (older versions were called Football vs bot and Human vs bot), matches of 30, 60 or 90 seconds, six levels, Career life, and online matches against real players.
 
 Download it from **Releases**. `Setup` installs it, the other `.exe` runs without installing. The `.apk` is for phones and tablets with Android 7 or newer. Everything but the online matches works offline.
 

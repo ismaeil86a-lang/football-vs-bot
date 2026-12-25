@@ -1,9 +1,9 @@
 {
   "name": "football-vs-bot",
-  "productName": "Human vs bot",
-  "version": "4.1.2",
+  "productName": "Rusty Striker",
+  "version": "4.2.0",
   "description": "A 2D football game: you against the bot",
-  "author": "Human vs bot",
+  "author": "Rusty Striker",
   "private": true,
   "license": "UNLICENSED",
   "main": "main.js",
@@ -38,10 +38,10 @@
       ]
     },
     "nsis": {
-      "artifactName": "Human-vs-bot-Setup-${version}.${ext}"
+      "artifactName": "Rusty-Striker-Setup-${version}.${ext}"
     },
     "portable": {
-      "artifactName": "Human-vs-bot-${version}.${ext}"
+      "artifactName": "Rusty-Striker-${version}.${ext}"
     },
     "publish": {
       "provider": "github",

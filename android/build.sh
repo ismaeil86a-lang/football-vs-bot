@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 V=${VERSION:-$(node -p "require('./package.json').version")}; C=$(node -p "'$V'.split('.').reduce((a,v)=>a*100+ +v,0)")
 O=dist-android; rm -rf $O; mkdir -p $O/classes $O/assets/app $O/res
 cp -r app/. $O/assets/app
-DBG=; NAME="Human-vs-bot-$V.apk"; [ "$1" = debug ] && DBG=--debug-mode && NAME=debug.apk
+DBG=; NAME="Rusty-Striker-$V.apk"; [ "$1" = debug ] && DBG=--debug-mode && NAME=debug.apk
 M=android/AndroidManifest.xml; [ -n "$DBG" ] && M=$O/debug.xml && sed 's/<application /<application android:usesCleartextTraffic="true" /' android/AndroidManifest.xml > $M # the test talks to a server on the same machine
 aapt2 compile --dir android/res -o $O/res.zip
 aapt2 link -o $O/raw.apk -I "$ANDROID_JAR" --manifest $M -A $O/assets -0 woff2 --min-sdk-version 24 --target-sdk-version 34 --version-code $C --version-name $V $DBG $O/res.zip

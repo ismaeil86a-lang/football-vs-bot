@@ -74,7 +74,7 @@ public class Bridge {
     new Thread() { @Override public void run() {
       HttpURLConnection c = null;
       try {
-        c = (HttpURLConnection) new URL(app.debug && test != null && !test.isEmpty() ? test : FILES + version + "/Human-vs-bot-" + version + ".apk").openConnection();
+        c = (HttpURLConnection) new URL(app.debug && test != null && !test.isEmpty() ? test : FILES + version + "/Rusty-Striker-" + version + ".apk").openConnection();
         c.setConnectTimeout(12000); c.setReadTimeout(20000);
         if (c.getResponseCode() != 200) throw new Exception("answer " + c.getResponseCode());
         long all = c.getContentLength(), got = 0; int last = -1; byte[] b = new byte[1 << 16];

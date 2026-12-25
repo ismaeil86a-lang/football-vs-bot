@@ -16,7 +16,7 @@ async function launch(env = {}, at = port) {
       const page = (await (await fetch(`http://127.0.0.1:${at}/json`)).json()).find(t => t.type === 'page' && t.url.includes('index.html'));
       const ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
       const run = js => new Promise((r, j) => { ws.onmessage = m => { const x = JSON.parse(m.data).result; x?.exceptionDetails ? j(Error(x.exceptionDetails.exception?.description || 'page error')) : r(x?.result?.value); }; ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression: js, returnByValue: true, awaitPromise: true } })); });
-      if (await run('!!window.footballTest')) { await run('footballTest.film&&footballTest.filmEnd()'); return run; } // the opening film shows only once
+      if (await run('!!window.footballTest')) { await run('footballTest.film&&footballTest.filmEnd()'); return run; } // 4.1 opened with a film
     } catch {}
   }
   throw Error('the game did not start');
@@ -29,7 +29,7 @@ async function update() { // installs an old game, updates it from the real GitH
   await run(press); check(/Open the download page/.test(await until(run, /download page|Could not/, 60)), 'the no-install game points to the download page');
   kill(); await wait(1500);
   execFileSync(path.resolve(process.argv[3]), ['/S']);
-  const find = () => { for (const d of fs.readdirSync(dir)) { for (const n of ['Human', 'Football']) { const f = path.join(dir, d, n + ' vs bot.exe'); if (fs.existsSync(f)) return f; } } };
+  const find = () => { for (const d of fs.readdirSync(dir)) { for (const n of ['Rusty Striker', 'Human vs bot', 'Football vs bot']) { const f = path.join(dir, d, n + '.exe'); if (fs.existsSync(f)) return f; } } };
   for (let i = 0; i < 60 && !find(); i++) await wait(1000);
   await wait(3000); exe = find(); check(exe, 'the installer installs the game');
   const ver = () => { try { exe = find() || exe; return execFileSync('powershell', ['-NoProfile', '-Command', `(Get-Item '${exe}').VersionInfo.ProductVersion`]).toString().trim(); } catch { return ''; } };
@@ -39,9 +39,9 @@ async function update() { // installs an old game, updates it from the real GitH
   await run("document.getElementById('upd').click()"); await until(run, /Restart and update|stopped/, 180); check(/Restart/.test(await run(status)), 'the update downloads');
   await run("document.getElementById('upd').click()").catch(() => {});
   for (let i = 0; i < 90 && !ver().startsWith(want); i++) await wait(1000);
-  check(ver().startsWith(want), 'the game is now version ' + ver()); check(/Human vs bot\.exe$/.test(exe), 'and it has its new name');
-  await wait(3000); { const links = [path.join(process.env.USERPROFILE, 'Desktop'), path.join(process.env.APPDATA, 'Microsoft/Windows/Start Menu/Programs')].flatMap(d => fs.existsSync(d) ? fs.readdirSync(d) : []).filter(n => /vs bot/.test(n)); console.log('     shortcuts: ' + links.join(', ')); check(links.includes('Human vs bot.lnk') && !links.includes('Football vs bot.lnk'), 'the shortcuts have the new name'); }
-  await wait(8000); try { execFileSync('taskkill', ['/IM', 'Human vs bot.exe', '/T', '/F']); console.log('ok   the game opened again by itself'); } catch { console.log('note the game was not running after the update'); }
+  check(ver().startsWith(want), 'the game is now version ' + ver()); check(/Rusty Striker\.exe$/.test(exe), 'and it has its new name');
+  await wait(3000); { const links = [path.join(process.env.USERPROFILE, 'Desktop'), path.join(process.env.APPDATA, 'Microsoft/Windows/Start Menu/Programs')].flatMap(d => fs.existsSync(d) ? fs.readdirSync(d) : []).filter(n => /vs bot|Rusty/.test(n)); console.log('     shortcuts: ' + links.join(', ')); check(links.includes('Rusty Striker.lnk') && !links.includes('Human vs bot.lnk'), 'the shortcuts have the new name'); }
+  await wait(8000); try { execFileSync('taskkill', ['/IM', 'Rusty Striker.exe', '/T', '/F']); console.log('ok   the game opened again by itself'); } catch { console.log('note the game was not running after the update'); }
   await wait(1500); run = await launch(); check(await run('footballTest.save.coins===432&&desktop.version()') === want, 'coins are still there after the update');
 }
 async function accounts() { // needs the Firebase emulators: firebase emulators:start --only auth,firestore --project demo-fvb

@@ -43,7 +43,7 @@ jobs:
         run: mkdir -p shots; set -o pipefail; EMU=1 npx -y firebase-tools@14 emulators:exec --only auth,firestore --project demo-fvb "node android/test.js dist-android/debug.apk shots dist-android/newer.apk" 2>&1 | tee shots/log.txt
       - name: Get the signed app
         run: |
-          V=$(node -p "require('./package.json').version"); N="Human-vs-bot-$V.apk"
+          V=$(node -p "require('./package.json').version"); N="Rusty-Striker-$V.apk"
           if [ -n "$ANDROID_KEY" ]; then
             printf '%s' "${ANDROID_KEY#*:}" | base64 -d > "$RUNNER_TEMP/key.p12"
             KEYFILE="$RUNNER_TEMP/key.p12" KEYPASS="${ANDROID_KEY%%:*}" bash android/build.sh; rm "$RUNNER_TEMP/key.p12"
@@ -54,14 +54,14 @@ jobs:
           mkdir x; unzip -q "dist-android/$N" -d x; diff -r app x/assets/app; rm -r x
       - name: Start the signed app
         run: |
-          adb uninstall game.football.vsbot; adb install dist-android/Human-vs-bot-*.apk; adb logcat -c
+          adb uninstall game.football.vsbot; adb install dist-android/Rusty-Striker-*.apk; adb logcat -c
           adb shell am start -W -n game.football.vsbot/.MainActivity; sleep 12
           adb shell dumpsys activity activities | grep ResumedActivity | grep vsbot
           if adb logcat -d | grep "FATAL EXCEPTION"; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
           name: android
-          path: dist-android/Human-vs-bot-*.apk
+          path: dist-android/Rusty-Striker-*.apk
           if-no-files-found: error
       - name: Keep the pictures of the test
         if: always() && github.ref_name == 'android-test'
