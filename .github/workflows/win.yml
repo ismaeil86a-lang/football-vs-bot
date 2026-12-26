@@ -1,0 +1,14 @@
+name: Windows key
+on: {push: {branches: [win-test]}}
+jobs:
+  w:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    defaults: {run: {shell: bash}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: npm ci
+      - run: |
+          for K in quit kill; do export D="$RUNNER_TEMP\\$K"; mkdir -p "$D"; M=$K npx electron probe || true; sleep 3; M=read npx electron probe || true; cat "$D.txt"; done
