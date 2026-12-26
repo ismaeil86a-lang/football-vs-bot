@@ -10,7 +10,7 @@ Play with a friend: two phones or computers on the same network, one opens a roo
 
 Online: Ranked (needs an account; 10 divisions, seasons of 10 matches, no random events) and Unranked. If nobody is there after 20 seconds, a bot plays, and it is always marked as one.
 
-Career life is open from the start: 42 made-up clubs in three leagues, weekly wages, contracts with traps, weekly bills, season goals, clothes, cars, awards, cups, press, a photo app, a news app and fame. The money in it is only game money.
+Career life is open from the start: 95 made-up clubs in five leagues, your own player, weekly wages, contracts with traps, weekly bills, prices that rise, long investments, season goals, clothes, cars, awards, cups, press, a photo app, a news app and fame. The money in it is only game money.
 
 The euros in the shop are game money. They are won in matches and cannot be bought. Every club, company, car, award and famous person in the game is made up, and the kits are only colours and patterns. If something looks like real life, it is by accident.
 

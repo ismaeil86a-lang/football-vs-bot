@@ -1,4 +1,20 @@
-**Rusty Striker 4.7.0: Light on its feet**
+**Rusty Striker 5.0.0: A bigger world**
+
+- **Your own player for Career life.** Make a face, a nose, ears, marks, a body, hair, hats, a name and a number, and change them whenever you like. Your player for Quick play and Online stays as it is
+- **Five leagues with 18 matches a season.** 53 new clubs with their own kits, badges and celebrations, and two new leagues: the Pretzel league and the Espresso league. A running season goes on, and the new calendar starts by itself
+- **A film that explains the game** in one minute. You see it before your first career, and you find it again in Settings
+- **Prices go up with the years.** Every league has its own number, from 1% to 8% a season, and Bird shows you all of them. New contracts pay more too
+- **Food, gym, social life, clothes and cars cost more** than before
+- **16 helpers with a name, a suit and a flaw.** Four agents, lawyers, accountants and money experts. Tap one to see what they can do, what they cost a week and what is wrong with them
+- **Investing** has its own page: eight long plans that run for 1 to 6 seasons, from the savings book to the theme park, and shares pay you every May if you keep them
+- **30 new clothes from 6 new brands, and 15 new cars**
+- **Online** is easier to read: purple for Ranked, yellow for Unranked, green for a friend on the same Wi-Fi, and a small ping at the left during the match
+- **More nonsense on Bird:** 20 new stories and 17 new running jokes, some of them about you
+- Career matches look like television now, and the cup of the countries is called the Kettle Cup
+- Many long texts are shorter
+- Some bugs have been laser beamed.
+
+**New in 4.7: Light on its feet**
 
 - **Much smoother on phones.** The stadium is drawn in small steps now, so the picture does not stop for a moment again and again
 - **Pages open faster.** The album, the shop and the clothes in Career life open many times faster on a slow phone
