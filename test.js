@@ -175,6 +175,9 @@ async function together() { // two games on one network play one match
   check(disk.coins === 625 && disk.own.panda && !disk.own.cairo, 'buy and sell are on the disk after a sudden kill');
   run = await launch();
   check(await run("footballTest.save.coins===625&&!!footballTest.save.own.panda&&document.getElementById('first').hidden"), 'the save comes back');
+  { kill(); await wait(1000); const f = path.join(data, 'save.json'), o = JSON.parse(fs.readFileSync(f)); // a career with papers of companies in it was once lost at the next start
+    o.car = { nat: 'n-ma', v: 2, s: 2, at: 4, club: 3, ovr: 70, org: 1, bank: 5000, con: { yrs: 2, role: 2, wage: 9000 }, ad: { f: 1, fee: 900, c: ['vouch', 0, 1] }, spo: { br: 1, wk: 1000, n: 9, t: 'late' }, spof: { br: 2, wk: 1000, n: 9, c: ['stop', 0, 1] } }; fs.writeFileSync(f, JSON.stringify(o));
+    run = await launch(); check(await run("(c=>!!c&&c.club===3&&c.spo.t==='late'&&c.ad.c[0]==='vouch'&&c.spof.c[0]==='stop')(footballTest.save.car)"), 'a career with a sponsor and an advert comes back too'); }
   check(await run("(()=>{document.getElementById('go').click();return new Promise(r=>setTimeout(()=>r(!footballTest.S.demo&&document.getElementById('menu').hidden),500))})()"), 'a match starts');
   kill(); await wait(1000);
   { const f = path.join(data, 'save.json'), o = JSON.parse(fs.readFileSync(f)); o._acct = { name: 'locked_1', uid: 'u1', refresh: 'secret-token', mail: 'somebody@example.com', again: 1 }; fs.writeFileSync(f, JSON.stringify(o)); // a login saved by an older version
@@ -188,7 +191,7 @@ async function together() { // two games on one network play one match
   run = await launch(); check(await run('footballTest.save.coins>0'), 'a damaged save falls back to the backup');
   check(await run(`!!desktop.version()&&document.getElementById('ver').textContent.includes(desktop.version())&&!document.getElementById('upd').hidden`), 'settings show the version and the update button');
   check(await run(`new Set(footballTest.ITEMS.map(i=>i.id)).size===footballTest.ITEMS.length`), 'every shop item has its own id');
-  check(await run(`(async()=>{const v=window.fvbVoice||{},k=Object.keys(v),a=new OfflineAudioContext(1,8,24000),s=atob(v.goal0[1]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return k.length>300&&(await a.decodeAudioData(u.buffer)).duration>.5})()`), 'the recorded commentator is in the game');
+  check(await run(`(async()=>{for(let i=0;i<60&&!window.fvbVoice;i++)await new Promise(r=>setTimeout(r,250));const v=window.fvbVoice||{},k=Object.keys(v),a=new OfflineAudioContext(1,8,24000),s=atob(v.goal0[1]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return k.length>300&&(await a.decodeAudioData(u.buffer)).duration>.5})()`), 'the recorded commentator is in the game');
   check(await run(`(()=>{const T=footballTest,c=T.save.coins;return[...T.POWERS,...T.OWN.flat()].every(k=>!T.buy(k))&&T.save.coins===c&&T.clean({coins:5,own:{thunder:{t:1,paid:300}}}).coins===305})()`), 'powers are not for sale and old ones are paid back');
   if (process.argv[3] === '--online') { await run(press); check(/newest version/.test(await until(run, /newest|Could not|Download/, 60)), 'the update check says this is the newest version'); }
   kill();

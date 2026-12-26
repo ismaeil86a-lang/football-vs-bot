@@ -1,4 +1,12 @@
-**Rusty Striker 4.6.0: Count me in**
+**Rusty Striker 4.7.0: Light on its feet**
+
+- **Much smoother on phones.** The stadium is drawn in small steps now, so the picture does not stop for a moment again and again
+- **Pages open faster.** The album, the shop and the clothes in Career life open many times faster on a slow phone
+- **Less battery and data.** The game rests behind open pages and in the background, and phones with fast screens do not draw everything twice. The voice of the commentator is loaded after the game, and not at all if he is off or your phone saves data
+- **Better on small phones.** Match buttons, menu and the player editor fit every screen, also sideways
+- Some bugs have been laser beamed.
+
+**New in 4.6: Count me in**
 
 - **The game counts matches now, without names.** After a match it tells the server: one match, which kind, which level, and Windows, Linux, Android or browser. Nothing about you. It helps us see when the server must grow and if the bots are fair
 - **You can turn it off** in Settings: Count my matches
