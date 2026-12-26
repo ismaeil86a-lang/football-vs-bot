@@ -1,4 +1,9 @@
-**Rusty Striker 4.5.0: Dress code**
+**Rusty Striker 4.5.1: Hello, Linux**
+
+- **The game on Linux.** Download the `.AppImage`, allow it to run as a program (right click, Properties), and open it. It can do everything the Windows game can, updates too
+- **One file for Windows.** Only the Setup is left. If you have the version without install, open the Setup one time. Your money and items stay
+
+**New in 4.5: Dress code**
 
 - **Stronger bots.** Every level except Impossible is harder now. An average player wins about 85 of 100 matches on Baby, 70 on Easy, 50 on Normal, 30 on Hard and 12 on Legend
 - **12 new robots in real clothes:** Doctor, Farmer, Tourist, Detective, The boss, Rock star, Firefighter, Grandpa, Knight, Pharaoh, Samurai and Superhero

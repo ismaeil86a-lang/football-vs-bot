@@ -23,6 +23,28 @@ async function launch(env = {}, at = port) {
   }
   throw Error('the game did not start');
 }
+// --appimage <file> [new version]: starts the file exactly like a player on Linux does. With a new version it updates itself from the real release
+async function appimage() {
+  const f = path.resolve(process.argv[3]), want = process.argv[4], env = { ...process.env, FVB_DATA: data };
+  const me = spawn(f, [`--remote-debugging-port=${port}`, '--remote-allow-origins=*'], { env, stdio: 'ignore', detached: true });
+  const page = async secs => { for (let i = 0; i < secs * 2; i++) { await wait(500); try {
+    const p = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.url.includes('index.html')), ws = new WebSocket(p.webSocketDebuggerUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+    const run = js => new Promise(r => { ws.onmessage = m => r(JSON.parse(m.data).result?.result?.value); ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression: js, returnByValue: true, awaitPromise: true } })); });
+    if (await run('!!window.footballTest')) return run;
+  } catch {} } throw Error('the AppImage did not start'); };
+  try {
+    const run = await page(60); check(true, 'the AppImage opens by itself, version ' + await run('desktop.version()'));
+    if (want) {
+      check(await run("desktop.update('check').then(a=>a.state+a.version)") === 'new' + want, 'it finds the new version');
+      check(await run("desktop.update('get').then(a=>a.state)") === 'ready', 'the update downloads');
+      await run("desktop.update('install').then(a=>a.state)"); await wait(12000);
+      check(fs.readdirSync(path.dirname(f)).some(n => n.endsWith('.AppImage') && fs.statSync(path.join(path.dirname(f), n)).size > 5e7 && (n.includes(want) || n === path.basename(f))), 'the new file is in place: ' + fs.readdirSync(path.dirname(f)));
+      const n = fs.readdirSync(path.dirname(f)).find(n => n.includes(want)) || path.basename(f); try { execFileSync('pkill', ['-f', 'rusty-striker.bin']); } catch {} await wait(2000);
+      spawn(path.join(path.dirname(f), n), [`--remote-debugging-port=${port}`, '--remote-allow-origins=*'], { env, stdio: 'ignore', detached: true });
+      check(await (await page(60))('desktop.version()') === want, 'the updated game opens');
+    }
+  } finally { try { process.kill(-me.pid, 'SIGKILL'); } catch {} try { execFileSync('pkill', ['-KILL', '-f', 'rusty-striker.bin']); } catch {} }
+}
 const press = `document.getElementById('set1').click();{const b=document.getElementById('upd');if(/^Check/.test(b.textContent))b.click()}`, status = `document.getElementById('ups').textContent+'|'+document.getElementById('upd').textContent`;
 async function until(run, re, secs) { let t = ''; for (let i = 0; i < secs; i++) { t = await run(status); if (re.test(t)) return t; await wait(1000); } throw Error('update screen says: ' + t); }
 async function update() { // installs an old game, updates it from the real GitHub release and checks the result
@@ -141,7 +163,7 @@ async function together() { // two games on one network play one match
   stop(friend); friend = null; await on(a, "/left the room|is lost/.test(document.getElementById('lanb').textContent)&&!!footballTest.S.demo", 'the friend is gone', 25); check(true, 'the game notices when the friend is gone');
   fs.rmSync(data2, { recursive: true, force: true });
 }
-(process.argv[2] === '--accounts' ? accounts : process.argv[3] === '--lan' || process.argv[2] === '--lan' ? together : UPDATE ? update : async () => {
+(process.argv[2] === '--appimage' ? appimage : process.argv[2] === '--accounts' ? accounts : process.argv[3] === '--lan' || process.argv[2] === '--lan' ? together : UPDATE ? update : async () => {
   let run = await launch();
   const names = fs.readFileSync(path.join(__dirname, 'app/index.html'), 'utf8').match(/^function \w+/gm) || []; // a second function with the same name silently replaces the first one
   check(new Set(names).size === names.length, 'every function has its own name');

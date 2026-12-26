@@ -1,9 +1,10 @@
 {
   "name": "football-vs-bot",
   "productName": "Rusty Striker",
-  "version": "4.5.0",
+  "version": "4.5.1",
   "description": "A 2D football game: you against the bot",
   "author": "Rusty Striker",
+  "desktopName": "rusty-striker.desktop",
   "private": true,
   "license": "UNLICENSED",
   "main": "main.js",
@@ -11,7 +12,8 @@
     "start": "electron .",
     "test": "node test.js",
     "dist": "electron-builder --win --x64 --publish never",
-    "test:accounts": "node test.js --accounts"
+    "test:accounts": "node test.js --accounts",
+    "dist:linux": "electron-builder --linux --x64 --publish never"
   },
   "devDependencies": {
     "electron": "45.8.2",
@@ -37,15 +39,28 @@
     "win": {
       "icon": "icon.png",
       "target": [
-        "nsis",
-        "portable"
+        "nsis"
       ]
     },
     "nsis": {
       "artifactName": "Rusty-Striker-Setup-${version}.${ext}"
     },
-    "portable": {
+    "afterPack": "./linux.js",
+    "linux": {
+      "icon": "icon.png",
+      "category": "Game",
+      "syncDesktopName": true,
+      "target": [
+        "AppImage"
+      ],
+      "executableName": "rusty-striker",
+      "synopsis": "A 2D football game: you against the bot"
+    },
+    "appImage": {
       "artifactName": "Rusty-Striker-${version}.${ext}"
+    },
+    "toolsets": {
+      "appimage": "1.0.3"
     },
     "publish": {
       "provider": "github",
