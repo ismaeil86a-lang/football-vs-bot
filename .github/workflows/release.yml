@@ -38,7 +38,7 @@ jobs:
       - name: Make the release
         run: |
           V="v$(node -p "require('./package.json').version")"
-          if gh release view "$V" >/dev/null 2>&1; then echo "$V is already released"; exit 0; fi
+          if gh release view "$V" >/dev/null 2>&1; then echo "$V is already released"; if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then echo "NEW=${V#v}" >> "$GITHUB_ENV"; fi; exit 0; fi # started by hand: the update test runs again
           for f in dist-android/Rusty-Striker-*.apk; do for n in Human Football; do cp "$f" "${f/Rusty-Striker/$n-vs-bot}"; done; done # older Android games look for the update under the old names
           gh release create "$V" dist/*.exe dist/*.blockmap dist/latest.yml dist-android/*.apk --target "$GITHUB_SHA" --title "Rusty Striker $V" --notes-file NOTES.md
           echo "NEW=${V#v}" >> "$GITHUB_ENV"

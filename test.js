@@ -37,7 +37,11 @@ async function update() { // installs an old game, updates it from the real GitH
   const ver = () => { try { exe = find() || exe; return execFileSync('powershell', ['-NoProfile', '-Command', `(Get-Item '${exe}').VersionInfo.ProductVersion`]).toString().trim(); } catch { return ''; } };
   console.log('     installed version ' + ver());
   run = await launch(); await run("document.getElementById('firstgo').click();footballTest.save={...footballTest.save,coins:432}");
-  await run(press); check((await until(run, /Download version|Could not|newest/, 60)).includes(want), 'the installed game finds ' + want);
+  let seen = ''; for (let i = 0; i < 8; i++) { // right after a release GitHub may still name the one before
+    await run(press); seen = await until(run, /Download version|Could not|newest/, 60); if (seen.includes(want)) break;
+    console.log('     the update screen says: ' + seen); kill(); await wait(20000); run = await launch();
+  }
+  check(seen.includes(want), 'the installed game finds ' + want);
   await run("document.getElementById('upd').click()"); await until(run, /Restart and update|stopped/, 180); check(/Restart/.test(await run(status)), 'the update downloads');
   await run("document.getElementById('upd').click()").catch(() => {});
   for (let i = 0; i < 90 && !ver().startsWith(want); i++) await wait(1000);
