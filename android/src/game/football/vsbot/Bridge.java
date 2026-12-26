@@ -40,6 +40,8 @@ public class Bridge {
 
   @JavascriptInterface public String version() { return app.version(); }
 
+  @JavascriptInterface public void leave() { app.runOnUiThread(new Runnable() { @Override public void run() { app.finishAndRemoveTask(); } }); }
+
   // ---- the save. The old file stays until the new one is complete
   @JavascriptInterface public synchronized String load() {
     for (String n : new String[] {"save.json", "save.json.bak"}) {

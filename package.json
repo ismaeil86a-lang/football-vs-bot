@@ -1,7 +1,7 @@
 {
   "name": "football-vs-bot",
   "productName": "Rusty Striker",
-  "version": "4.2.0",
+  "version": "4.3.0",
   "description": "A 2D football game: you against the bot",
   "author": "Rusty Striker",
   "private": true,
@@ -19,6 +19,10 @@
   },
   "build": {
     "appId": "game.football.vsbot",
+    "copyright": "Copyright © 2026 Rusty Striker. All rights reserved.",
+    "extraFiles": [
+      "LICENSE.txt"
+    ],
     "files": [
       "main.js",
       "preload.js",

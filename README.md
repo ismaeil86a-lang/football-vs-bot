@@ -12,11 +12,17 @@ Online: Ranked (needs an account; 10 divisions, seasons of 10 matches, no random
 
 Career life is open from the start: 42 made-up clubs in three leagues, weekly wages, contracts with traps, weekly bills, season goals, clothes, cars, awards, cups, press, a photo app, a news app and fame. The money in it is only game money.
 
-The euros in the shop are game money. They are won in matches and cannot be bought. Kits only use colours; this game has no connection with any football club. The famous people in the crowd are jokes with changed names; the game has no connection with any real person.
+The euros in the shop are game money. They are won in matches and cannot be bought. Every club, company, car, award and famous person in the game is made up, and the kits are only colours and patterns. If something looks like real life, it is by accident.
 
-Bird, the news app in Career life, shows real events from 2023 to December 2026 in short, neutral sentences. Later posts are marked as forecasts or as made by the game. The channels are made up, the pictures are drawings, and everything is part of the game: nothing is loaded from the internet.
+Bird, the news app in Career life, invents every story, country, flag and channel. The pictures are drawings, and nothing is loaded from the internet.
 
 The commentator is a synthetic voice, not a real person. His lines were recorded with the open Kokoro voice model and are part of the game, so nothing is sent anywhere.
+
+## Age and privacy
+
+The game is for players from 13 years on and asks for the age once, at the first start. The age is not saved and not sent. No adverts, no tracking. An account can be deleted in the game: Account, then Delete my account. Everything else is in [PRIVACY.md](PRIVACY.md), and the rules are in [TERMS.md](TERMS.md).
+
+Found a bug? Settings, then Report a bug. You choose if a technical report goes along, and you can read it first. Or write to 1Rustysticker@gmail.com.
 
 ## Android
 
@@ -24,5 +30,5 @@ The app is the same game and can do the same as the Windows game: accounts, upda
 
 ## License
 
-The game is free to play, but it is not open source: all rights reserved, see `LICENSE.txt`. The code in this repository is a finished build, not the source.
+© 2026 Rusty Striker. All rights reserved. The game is free to play, but it is not open source, see `LICENSE.txt`. The code in this repository is a finished build, not the source.
 Fonts: Lilita One and Nunito, SIL Open Font License (see `app/fonts`). Commentator: made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache License 2.0.

@@ -4,6 +4,7 @@ service cloud.firestore {
     // each player can read and write only their own save, and only a small one
     match /saves/{uid} {
       allow get: if request.auth != null && request.auth.uid == uid;
+      allow delete: if request.auth != null && request.auth.uid == uid; // Delete my account
       allow create, update: if request.auth != null && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['data'])
         && request.resource.data.data is string && request.resource.data.data.size() < 100000;

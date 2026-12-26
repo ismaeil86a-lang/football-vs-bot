@@ -1,7 +1,21 @@
-**Rusty Striker 4.2.0: A new name**
+**Rusty Striker 4.3.0: Your data, your choice**
 
-- **The game is now called Rusty Striker.** It was called Human vs bot. Your player, money, career and account all stay
-- **The opening film is gone from the game.** You start right away
+- **How old are you?** The game asks once, at the first start: roll the ball along the line. It is for players from 13 years on. Your age is not saved and not sent
+- **Privacy page** in Settings: what the game keeps, where, and how to delete it
+- **Delete my account.** A new button on the Account page deletes your name, progress, ranked results and email for good
+- **Your email is better hidden.** The device only keeps it as a•••@mail.com, and on Windows the login is locked in the save file
+- **A world of our own.** All famous fans, clubs, leagues, companies, cars, planes and news are now made up, with new flags, new shirt signs and new lines for the commentator. Everything you own stays yours, some of it has a new name
+- **Report a bug.** A new button in Settings. You can send a technical report along or leave it out, and you can read it before you send it. It is also the place for bad names and ideas
+- **Terms of use** in English and Arabic. The privacy page is in Arabic now too
+- **Friendly names.** Insults and copies of the makers are not allowed as player names, and only one _ at a time
+- **Straight into the game.** New players start with the tutorial. The account comes later, after the first match
+- **Tell a friend.** A button after every match copies your result
+- **Copyright.** The menu and Settings now say who the game belongs to and what is allowed
+- **The Golden Goose.** Somebody took it. Follow the story in the Bird app
+
+**Bug hunt**
+
+Some bugs have been laser beamed.
 
 **New in 4.1.2**
 

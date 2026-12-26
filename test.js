@@ -8,7 +8,7 @@ let child, friend;
 const stop = c => { if (!c) return; if (process.platform === 'win32') { try { execFileSync('taskkill', ['/pid', String(c.pid), '/T', '/F']); } catch {} } else c.kill('SIGKILL'); };
 function kill() { stop(child); stop(friend); child = friend = null; }
 async function launch(env = {}, at = port) {
-  const me = spawn(exe, [...(process.argv[2] && !['--accounts', '--lan'].includes(process.argv[2]) ? [] : ['.']), `--remote-debugging-port=${at}`, '--remote-allow-origins=*', ...(process.platform === 'linux' ? ['--no-sandbox'] : [])], { env: { ...process.env, FVB_DATA: data, ...env }, stdio: 'ignore' });
+  const me = spawn(exe, [...(process.argv[2] && !['--accounts', '--lan'].includes(process.argv[2]) ? [] : ['.']), `--remote-debugging-port=${at}`, '--remote-allow-origins=*', ...(process.platform === 'linux' ? ['--no-sandbox', ...(process.env.FVB_LOCK ? ['--password-store=basic'] : [])] : [])], { env: { ...process.env, FVB_DATA: data, ...env }, stdio: 'ignore' });
   if (at === port) child = me; else friend = me;
   for (let i = 0; i < 80; i++) {
     await wait(500);
@@ -16,7 +16,9 @@ async function launch(env = {}, at = port) {
       const page = (await (await fetch(`http://127.0.0.1:${at}/json`)).json()).find(t => t.type === 'page' && t.url.includes('index.html'));
       const ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
       const run = js => new Promise((r, j) => { ws.onmessage = m => { const x = JSON.parse(m.data).result; x?.exceptionDetails ? j(Error(x.exceptionDetails.exception?.description || 'page error')) : r(x?.result?.value); }; ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression: js, returnByValue: true, awaitPromise: true } })); });
-      if (await run('!!window.footballTest')) { await run('footballTest.film&&footballTest.filmEnd()'); return run; } // 4.1 opened with a film
+      if (await run('!!window.footballTest')) {
+        await run("if(!document.getElementById('age')?.hidden&&footballTest.ageSet){footballTest.ageSet(30);document.getElementById('agego').click();document.getElementById('agego').click()}"); // the age question comes once, before everything else
+        await run('footballTest.film&&footballTest.filmEnd()'); return run; } // 4.1 opened with a film
     } catch {}
   }
   throw Error('the game did not start');
@@ -51,7 +53,8 @@ async function accounts() { // needs the Firebase emulators: firebase emulators:
   const bye = "document.getElementById('logout').click();document.getElementById('logout').click();"; // without an email it asks twice
   let run = await launch(env);
   await run("document.getElementById('firstgo').click();footballTest.save={...footballTest.save,coins:900}");
-  check(await run(`!document.getElementById('hub').hidden&&${there('signup')}`), 'a new player is asked to make an account first');
+  check(await run(`document.getElementById('hub').hidden&&!document.getElementById('tut').hidden`), 'a new player starts with the tutorial, not with an account');
+  await run("document.getElementById('tutx').click();footballTest.askAcc()"); check(await run(`!document.getElementById('hub').hidden&&${there('signup')}`), 'the account page');
   await run("document.getElementById('acname').value='keeper_1';document.getElementById('acpw').value='saves123';document.getElementById('signup').click()"); await wait1(run, `/save the password and tick/.test(${say})`, 'the tick'); check(true, 'without an email the password has to be saved');
   await run(form('keeper_1', 'saves123', 'signup')); await wait1(run, there('logout'), 'sign up'); check(true, 'an account can be made');
   await run("footballTest.buy('cairo')"); await wait1(run, 'footballTest.synced', 'sync'); check(true, 'buying is saved on the server');
@@ -147,6 +150,11 @@ async function together() { // two games on one network play one match
   check(await run("footballTest.save.coins===625&&!!footballTest.save.own.panda&&document.getElementById('first').hidden"), 'the save comes back');
   check(await run("(()=>{document.getElementById('go').click();return new Promise(r=>setTimeout(()=>r(!footballTest.S.demo&&document.getElementById('menu').hidden),500))})()"), 'a match starts');
   kill(); await wait(1000);
+  { const f = path.join(data, 'save.json'), o = JSON.parse(fs.readFileSync(f)); o._acct = { name: 'locked_1', uid: 'u1', refresh: 'secret-token', mail: 'somebody@example.com', again: 1 }; fs.writeFileSync(f, JSON.stringify(o)); // a login saved by an older version
+    run = await launch(); await wait(1500); const t = fs.readFileSync(f, 'utf8') + fs.readFileSync(f + '.bak', 'utf8'), l = await run('JSON.stringify(localStorage)'), a = await run('footballTest.acct.name+footballTest.acct.refresh+footballTest.acct.mail');
+    check(!/somebody/.test(t + l) && a.startsWith('locked_1secret-token'), 'the email of an old save gets hidden'); check(!/secret-token/.test(l), 'the login is not in the page storage');
+    if (process.platform === 'win32' || process.env.FVB_LOCK) check(!/secret-token|example/.test(t) && /"box"/.test(t), 'the login in the save file is locked'); else console.log('note no key store here, the login lies open in the save file');
+    kill(); await wait(1000); run = await launch(); check(await run('footballTest.acct.refresh') === 'secret-token', 'and opens again'); const b = JSON.parse(fs.readFileSync(f)); delete b._acct; kill(); await wait(1000); fs.writeFileSync(f, JSON.stringify(b)); run = await launch(); await run('footballTest.keepLocal()'); kill(); await wait(1000); }
   fs.writeFileSync(path.join(data, 'save.json'), '{broken');
   run = await launch(); check(await run('footballTest.save.coins>0'), 'a damaged save falls back to the backup');
   check(await run(`!!desktop.version()&&document.getElementById('ver').textContent.includes(desktop.version())&&!document.getElementById('upd').hidden`), 'settings show the version and the update button');
