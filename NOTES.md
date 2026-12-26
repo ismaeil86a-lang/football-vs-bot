@@ -1,4 +1,15 @@
-**Rusty Striker 4.3.0: Your data, your choice**
+**Rusty Striker 4.4.0: بالعربي**
+
+- **The whole game in Arabic / اللعبة كلها بالعربي.** Menus, career, news, contracts, banners and captions, written fresh and not word for word. The game follows the language of your device, and you can switch in Settings or on the first page. The voice of the commentator is still English
+- **Daily challenge** in Quick play. Every day a new match: the same bot level, stadium, weather and goal for everybody. Do it and you get €150. No streaks, nothing is lost if you skip a day
+- **Challenge a friend.** After a match in Quick play, send your result with the link to the game and a code. Your friend pastes the message under Friend's challenge, plays the same match and tries to beat your score
+- **A red dot on Settings** (Windows and Android) tells you when a new version is out
+
+**Bug hunt**
+
+Some bugs have been laser beamed.
+
+**New in 4.3**
 
 - **How old are you?** The game asks once, at the first start: roll the ball along the line. It is for players from 13 years on. Your age is not saved and not sent
 - **Privacy page** in Settings: what the game keeps, where, and how to delete it
@@ -12,31 +23,6 @@
 - **Tell a friend.** A button after every match copies your result
 - **Copyright.** The menu and Settings now say who the game belongs to and what is allowed
 - **The Golden Goose.** Somebody took it. Follow the story in the Bird app
-
-**Bug hunt**
-
-Some bugs have been laser beamed.
-
-**New in 4.1.2**
-
-- **The menu** keeps its size when you switch between Quick play, Career life and Online
-- **My player** (shop, locker, tasks, stats, album) is a big button under the three pictures
-- **Online matches over a long distance** feel faster. Both players need 4.1.2 or newer for this
-
-**New in 4.1**
-
-- **Birds.** They fly over the pitch, and sometimes they leave a present. On you, it covers a part of the screen. On the bot, it runs around blind and wipes its face
-- **The water gun** pushes you back now and blurs your screen a little
-- **Bigger goals.** A new power from the mystery boxes: the goal of the other side grows
-- **Four new stadiums**, each with a secret: Sunken city, Dino valley, Haunted manor and Sky islands
-- **The crowd.** Every fan has a face of their own. They hold banners and a big tifo for their team, and in Career life sometimes a banner about the news in the Bird app
-- **Your card.** Pick the card you like in Stats, or buy one of 10 new cards in the shop with the money of the game
-- **Career life.** Brands give you contracts for adverts and for clothes. Read them well, some companies trick you. Clothes cost more
-- **Picture quality** in Settings: Low, Medium, High, Ultra or Auto. The game runs much lighter on weak phones
-
-**Bug hunt**
-
-Some bugs have been laser beamed.
 
 Got 1.1.0 or later? Open Settings and press Check for updates. Your money and items stay.
 

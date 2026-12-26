@@ -23,7 +23,7 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 - Your opponent sees your player name, never your email.
 - For Ranked we keep your player name, a login number and your results. The online server runs at Cloudflare.
 - Every internet connection needs your IP address, so these companies see it for a moment. We do not save it and other players online do not see it. A match on the same Wi-Fi goes directly from device to device.
-- When you look for an update, the game asks GitHub.
+- At the start and when you look for an update, the Windows and Android games ask GitHub if there is a new version.
 
 ## If you report a bug
 
@@ -77,7 +77,7 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 - خصمك يرى اسم اللاعب، ولا يرى بريدك أبدًا.
 - في Ranked نحفظ اسم اللاعب ورقم الدخول ونتائجك. خادم الأونلاين عند Cloudflare.
 - كل اتصال بالإنترنت يحتاج عنوان IP، فتراه هذه الشركات للحظة. نحن لا نحفظه، ولا يراه اللاعبون الآخرون أونلاين. المباراة على نفس شبكة Wi-Fi تذهب مباشرة من جهاز إلى جهاز.
-- عند البحث عن تحديث، تسأل اللعبة GitHub.
+- لعبتا ويندوز وأندرويد تسألان GitHub عند البداية وعند البحث عن تحديث: هل صدرت نسخة جديدة؟
 
 ## إذا أبلغت عن مشكلة
 

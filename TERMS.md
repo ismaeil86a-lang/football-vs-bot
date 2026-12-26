@@ -56,7 +56,7 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 
 ## Things from others
 
-- Fonts: Lilita One and Nunito (Open Font License). Commentator: made with Kokoro (Apache 2.0). Google, Cloudflare, GitHub and itch.io have their own rules.
+- Fonts: Lilita One, Nunito, Lalezar and Cairo (Open Font License). Commentator: made with Kokoro (Apache 2.0). Google, Cloudflare, GitHub and itch.io have their own rules.
 
 ## Contact
 
@@ -124,7 +124,7 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 
 ## أشياء من آخرين
 
-- الخطوط: Lilita One و Nunito (Open Font License). المعلّق: مصنوع بـ Kokoro (Apache 2.0). ولـ Google و Cloudflare و GitHub و itch.io شروطهم الخاصة.
+- الخطوط: Lilita One و Nunito و Lalezar و Cairo (Open Font License). المعلّق: مصنوع بـ Kokoro (Apache 2.0). ولـ Google و Cloudflare و GitHub و itch.io شروطهم الخاصة.
 
 ## التواصل
 

@@ -31,4 +31,4 @@ The app is the same game and can do the same as the Windows game: accounts, upda
 ## License
 
 © 2026 Rusty Striker. All rights reserved. The game is free to play, but it is not open source, see `LICENSE.txt`. The code in this repository is a finished build, not the source.
-Fonts: Lilita One and Nunito, SIL Open Font License (see `app/fonts`). Commentator: made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache License 2.0.
+Fonts: Lilita One, Nunito, Lalezar and Cairo, SIL Open Font License (see `app/fonts`). Commentator: made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache License 2.0.

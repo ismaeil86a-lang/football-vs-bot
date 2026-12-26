@@ -23,7 +23,7 @@ async function launch(env = {}, at = port) {
   }
   throw Error('the game did not start');
 }
-const press = `document.getElementById('set1').click();document.getElementById('upd').click()`, status = `document.getElementById('ups').textContent+'|'+document.getElementById('upd').textContent`;
+const press = `document.getElementById('set1').click();{const b=document.getElementById('upd');if(/^Check/.test(b.textContent))b.click()}`, status = `document.getElementById('ups').textContent+'|'+document.getElementById('upd').textContent`;
 async function until(run, re, secs) { let t = ''; for (let i = 0; i < secs; i++) { t = await run(status); if (re.test(t)) return t; await wait(1000); } throw Error('update screen says: ' + t); }
 async function update() { // installs an old game, updates it from the real GitHub release and checks the result
   const want = process.argv[5], dir = path.join(process.env.LOCALAPPDATA, 'Programs');
@@ -122,6 +122,7 @@ async function accounts() { // needs the Firebase emulators: firebase emulators:
 async function together() { // two games on one network play one match
   const data2 = fs.mkdtempSync(path.join(os.tmpdir(), 'fvb2-')), on = async (run, js, what, secs = 20) => { for (let i = 0; i < secs * 5; i++) { if (await run(js)) return; await wait(200); } throw Error('FAILED: ' + what + ' / ' + await run("document.getElementById('lanb').textContent")); };
   const a = await launch(), b = await launch({ FVB_DATA: data2 }, port + 1), $ = id => `document.getElementById('${id}')`;
+  await b(`${$('langb')}.click()`).catch(() => {}); await wait(2500); check(await b("document.documentElement.lang==='ar'&&!!footballTest.save"), 'the language button turns the game to Arabic');
   await a(`${$('firstgo')}?.click();${$('lan')}.click();${$('lanname')}.value='Left';${$('lanhost')}.click()`); await on(a, `!!${$('lancode')}`, 'the room');
   const code = await a(`${$('lancode')}.textContent`); check(/^[A-Z0-9]{3} [A-Z0-9]{3}$/.test(code), 'a room has a code of six letters');
   check(!/\d+\.\d+\.\d+/.test(await a("document.getElementById('lanb').textContent+JSON.stringify(footballTest.lan)")), 'the page never sees an address');
@@ -131,7 +132,7 @@ async function together() { // two games on one network play one match
   const key = (c, d) => `dispatchEvent(new KeyboardEvent('${d ? 'keydown' : 'keyup'}',{code:'${c}',bubbles:true}))`, x = 'footballTest.S.men[1].x', x0 = await a(x);
   await b(key('KeyA', 1)); await wait(700); await b(key('KeyA')); const x1 = await a(x); check(x1 < x0 - 60, 'the second player moves on both screens');
   await a("footballTest.S.clock=.3;footballTest.S.score[1]=3;footballTest.S.score[0]=0"); for (const r of [a, b]) await on(r, `!${$('over')}.hidden`, 'the end of the match', 60);
-  check(/^3 . 0$|^0 . 3$/.test(await b(`${$('fin')}.textContent`)) && /You win/.test(await b(`${$('res')}.textContent`)) && /Right wins/.test(await a(`${$('res')}.textContent`)), 'both games show the same result');
+  check(/^3 . 0$|^0 . 3$/.test(await b(`${$('fin')}.textContent`)) && /You win|فز/.test(await b(`${$('res')}.textContent`)) && /Right wins/.test(await a(`${$('res')}.textContent`)), 'both games show the same result');
   await wait(900); await a(`${$('again')}.click()`); await b(`${$('again')}.click()`); for (const r of [a, b]) await on(r, "['ready','play'].includes(footballTest.S.mode)&&footballTest.S.score.join()==='0,0'", 'play again'); check(true, 'they can play again');
   stop(friend); friend = null; await on(a, "/left the room|is lost/.test(document.getElementById('lanb').textContent)&&!!footballTest.S.demo", 'the friend is gone', 25); check(true, 'the game notices when the friend is gone');
   fs.rmSync(data2, { recursive: true, force: true });
