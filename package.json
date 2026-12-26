@@ -1,7 +1,7 @@
 {
   "name": "football-vs-bot",
   "productName": "Rusty Striker",
-  "version": "4.4.0",
+  "version": "4.5.0",
   "description": "A 2D football game: you against the bot",
   "author": "Rusty Striker",
   "private": true,

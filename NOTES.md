@@ -1,13 +1,24 @@
-**Rusty Striker 4.4.0: بالعربي**
+**Rusty Striker 4.5.0: Dress code**
+
+- **Stronger bots.** Every level except Impossible is harder now. An average player wins about 85 of 100 matches on Baby, 70 on Easy, 50 on Normal, 30 on Hard and 12 on Legend
+- **12 new robots in real clothes:** Doctor, Farmer, Tourist, Detective, The boss, Rock star, Firefighter, Grandpa, Knight, Pharaoh, Samurai and Superhero
+- **10 new stats cards:** Honeycomb, Blueprint, Desert night, Jungle, Palace mosaic, Chess board, Retro sunset, Thunderstorm, Northern lights, Marble and gold
+- **A new card for beating Impossible**, with a crown of fire, a rim that moves and the beaten robot on it
+- **Click sounds** for every button. You can turn them off in Settings
+- **Terms and privacy.** Before the first match you read and accept both. The game asks one time, also players from before
+- The flags on the tails of the aeroplanes fit now, and the volume lines end at 100%
+
+**Bug hunt**
+
+Some bugs have been laser beamed.
+
+**New in 4.4: بالعربي**
+
 
 - **The whole game in Arabic / اللعبة كلها بالعربي.** Menus, career, news, contracts, banners and captions, written fresh and not word for word. The game follows the language of your device, and you can switch in Settings or on the first page. The voice of the commentator is still English
 - **Daily challenge** in Quick play. Every day a new match: the same bot level, stadium, weather and goal for everybody. Do it and you get €150. No streaks, nothing is lost if you skip a day
 - **Challenge a friend.** After a match in Quick play, send your result with the link to the game and a code. Your friend pastes the message under Friend's challenge, plays the same match and tries to beat your score
 - **A red dot on Settings** (Windows and Android) tells you when a new version is out
-
-**Bug hunt**
-
-Some bugs have been laser beamed.
 
 **New in 4.3**
 

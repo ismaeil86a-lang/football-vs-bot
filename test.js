@@ -17,7 +17,7 @@ async function launch(env = {}, at = port) {
       const ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
       const run = js => new Promise((r, j) => { ws.onmessage = m => { const x = JSON.parse(m.data).result; x?.exceptionDetails ? j(Error(x.exceptionDetails.exception?.description || 'page error')) : r(x?.result?.value); }; ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression: js, returnByValue: true, awaitPromise: true } })); });
       if (await run('!!window.footballTest')) {
-        await run("if(!document.getElementById('age')?.hidden&&footballTest.ageSet){footballTest.ageSet(30);document.getElementById('agego').click();document.getElementById('agego').click()}"); // the age question comes once, before everything else
+        await run("if(!document.getElementById('age')?.hidden&&footballTest.ageSet){footballTest.ageSet(30);document.getElementById('agego').click();document.getElementById('agego').click()}"); await wait(200); await run("if(document.getElementById('cons')?.hidden===false){for(const k of['cona','conb'])document.getElementById(k).click();document.getElementById('consgo').click()}"); // the age question comes once, before everything else
         await run('footballTest.film&&footballTest.filmEnd()'); return run; } // 4.1 opened with a film
     } catch {}
   }
