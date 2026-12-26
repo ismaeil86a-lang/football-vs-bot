@@ -1,4 +1,11 @@
-**Rusty Striker 4.5.1: Hello, Linux**
+**Rusty Striker 4.6.0: Count me in**
+
+- **The game counts matches now, without names.** After a match it tells the server: one match, which kind, which level, and Windows, Linux, Android or browser. Nothing about you. It helps us see when the server must grow and if the bots are fair
+- **You can turn it off** in Settings: Count my matches
+- The privacy page has changed, so the game asks you one time to read and accept it again
+- Some bugs have been laser beamed.
+
+**New in 4.5.1**
 
 - **The game on Linux.** Download the `.AppImage`, allow it to run as a program (right click, Properties), and open it. It can do everything the Windows game can, updates too
 - **One file for Windows.** Only the Setup is left. If you have the version without install, open the Setup one time. Your money and items stay

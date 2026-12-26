@@ -9,7 +9,7 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 
 ## On your device
 
-- Your progress, your settings and a note that you answered the age question. Your age itself is not saved.
+- Your progress, your settings and a note that you answered the age question and accepted the terms. Your age itself is not saved.
 - If you are logged in, also the login. The email stands there only half hidden, like a•••@mail.com.
 
 ## If you make an account
@@ -29,6 +29,19 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 
 - We get what you write. Only if you choose it, also a technical report: the version, the kind of device and browser, the screen size, the settings of the picture, the last steps in the game and the last errors. You can read it before you send it.
 - Your name, your email and your account are not in it. Reports are deleted after 90 days at the latest.
+
+## Why we may do this
+
+- Name, progress and results: without them, accounts and Ranked do not work, and you asked for them.
+- Counting matches and protection against cheating and attacks: we need them to keep the server running for everybody.
+- Your email and the technical report: only because you say yes. You can take that back at any time.
+- Google and Cloudflare also work in the USA. Their data protection terms cover data from Europe.
+
+## Counting matches
+
+- After a match the game tells our server at Cloudflare: one match was played, what kind of match, which level, and if it was on Windows, Linux, Android or in a browser. No name, no login number and nothing else about you or your device.
+- We only keep the totals of each day, so nobody can see who played. Your IP address is needed for the connection. It stays in the memory of the server for about an hour, so that nobody can send false numbers, and is never written down.
+- We use the totals to see when the server has to grow and if the levels are fair. You can switch the counting off in Settings.
 
 ## How to delete it
 
@@ -52,7 +65,7 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 
 <div dir="rtl">
 
-# خصوصيتك
+# Rusty Striker: خصوصيتك
 
 آخر تعديل: 26 كانون الأول 2026.
 
@@ -63,7 +76,7 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 
 ## على جهازك
 
-- تقدمك وإعداداتك وعلامة أنك أجبت عن سؤال العمر. العمر نفسه لا نحفظه.
+- تقدمك وإعداداتك وعلامة أنك أجبت عن سؤال العمر ووافقت على الشروط. العمر نفسه لا نحفظه.
 - إذا سجّلت الدخول، يُحفظ الدخول أيضًا. البريد يظهر هناك مخفيًا، مثل a•••@mail.com.
 
 ## إذا عملت حسابًا
@@ -84,9 +97,22 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 - يصلنا ما تكتبه. وفقط إذا اخترت ذلك، يصلنا تقرير تقني: رقم النسخة، نوع الجهاز والمتصفح، حجم الشاشة، إعدادات الصورة، آخر خطوات في اللعبة وآخر الأخطاء. يمكنك قراءته قبل الإرسال.
 - لا يحتوي التقرير على اسمك ولا بريدك ولا حسابك. تُحذف التقارير بعد 90 يومًا على الأكثر.
 
+## لماذا يحق لنا ذلك
+
+- الاسم والتقدم والنتائج: بدونها لا يعمل الحساب ولا المباريات المصنّفة، وأنت طلبتها.
+- عدّ المباريات والحماية من الغش والهجمات: نحتاجهما ليبقى الخادم يعمل للجميع.
+- بريدك والتقرير التقني: فقط لأنك وافقت. وتستطيع سحب موافقتك في أي وقت.
+- تعمل Google و Cloudflare في أمريكا أيضًا، وشروط حماية البيانات عندهما تشمل البيانات القادمة من أوروبا.
+
+## عدّ المباريات
+
+- بعد المباراة تخبر اللعبة خادمنا عند Cloudflare: لُعبت مباراة واحدة، ونوعها، ومستواها، وهل كانت على ويندوز أو لينكس أو أندرويد أو في المتصفح. بدون اسم وبدون رقم دخول وبدون أي شيء آخر عنك أو عن جهازك.
+- نحفظ مجموع كل يوم فقط، فلا يستطيع أحد أن يعرف من لعب. الاتصال يحتاج عنوان IP. يبقى في ذاكرة الخادم ساعة تقريبًا حتى لا يرسل أحد أرقامًا مزيفة، ولا يُكتب أبدًا.
+- نستعمل المجموع لنعرف متى يجب أن نكبّر الخادم وهل المستويات عادلة. يمكنك إيقاف العد من الإعدادات.
+
 ## كيف تحذف بياناتك
 
-- افتح Account واضغط Delete my account. يُحذف الاسم والتقدم ونتائج Ranked والبريد والدخول فورًا. النسخ الاحتياطية عند Google قد تحتاج حتى 180 يومًا لتختفي.
+- افتح صفحة «الحساب» واضغط «احذف حسابي». يُحذف الاسم والتقدم ونتائج Ranked والبريد والدخول فورًا. النسخ الاحتياطية عند Google قد تحتاج حتى 180 يومًا لتختفي.
 - لحذف التقدم من هذا الجهاز، احذف اللعبة أو بيانات هذه الصفحة.
 
 ## العمر

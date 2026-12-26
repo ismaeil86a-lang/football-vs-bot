@@ -4,7 +4,7 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 
 ## The agreement
 
-- By playing Rusty Striker you accept these terms. If you do not agree, please do not play.
+- You accept these terms when you tick the box at the first start. If you do not agree, please do not play.
 - You must be 13 or older. Under 18, ask a parent to read this with you.
 
 ## What you may do
@@ -45,7 +45,7 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 
 ## Changes and breaks
 
-- We may change the game, the online server and these terms, or stop them. When the terms change in an important way, the game says so in the notes of the update.
+- We may change the game, the online server and these terms, or stop them. When the terms change in an important way, the game asks you again.
 - The online server can be away at times. Offline play does not need it.
 
 ## No promises
@@ -66,13 +66,13 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 
 <div dir="rtl">
 
-# شروط الاستخدام
+# Rusty Striker: شروط الاستخدام
 
 آخر تعديل: 26 كانون الأول 2026.
 
 ## الاتفاق
 
-- عندما تلعب Rusty Striker فأنت توافق على هذه الشروط. إذا لم توافق، لا تلعب من فضلك.
+- توافق على هذه الشروط عندما تضع علامة الموافقة عند أول تشغيل. إذا لم توافق، لا تلعب من فضلك.
 - يجب أن يكون عمرك 13 سنة أو أكثر. إذا كنت تحت 18، اطلب من أحد والديك أن يقرأها معك.
 
 ## المسموح
@@ -96,7 +96,7 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 
 - ممنوع الشتائم والكراهية والكلام الجنسي والعنف، وممنوع وضع معلومات خاصة حقيقية مثل الاسم الكامل أو رقم الهاتف.
 - ممنوع أن تدّعي أنك صانع اللعبة أو شخص آخر.
-- يمكننا تغيير أو منع اسم يخالف القواعد. ويمكنك أن تبلغنا عنه من Report a bug.
+- يمكننا تغيير أو منع اسم يخالف القواعد. ويمكنك أن تبلغنا عنه من زر «بلّغ عن مشكلة».
 
 ## إذا خالف أحد القواعد
 
@@ -113,7 +113,7 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 
 ## التغييرات والتوقف
 
-- يمكننا تغيير اللعبة أو خادم الأونلاين أو هذه الشروط، أو إيقافها. إذا تغيّر شيء مهم في الشروط، نكتبه في ملاحظات التحديث.
+- يمكننا تغيير اللعبة أو خادم الأونلاين أو هذه الشروط، أو إيقافها. إذا تغيّر شيء مهم في الشروط، تسألك اللعبة من جديد.
 - قد يتوقف خادم الأونلاين أحيانًا. اللعب بدون إنترنت لا يحتاجه.
 
 ## بدون وعود

@@ -20,13 +20,13 @@ The commentator is a synthetic voice, not a real person. His lines were recorded
 
 ## Age and privacy
 
-The game is for players from 13 years on and asks for the age once, at the first start. The age is not saved and not sent. No adverts, no tracking. An account can be deleted in the game: Account, then Delete my account. Everything else is in [PRIVACY.md](PRIVACY.md), and the rules are in [TERMS.md](TERMS.md).
+The game is for players from 13 years on and asks for the age once, at the first start. The age is not saved and not sent. No adverts, no tracking. After a match the game counts one match on our server, without a name or anything about the player; Settings can switch that off. An account can be deleted in the game: Account, then Delete my account. Everything else is in [PRIVACY.md](PRIVACY.md), and the rules are in [TERMS.md](TERMS.md).
 
 Found a bug? Settings, then Report a bug. You choose if a technical report goes along, and you can read it first. Or write to 1Rustysticker@gmail.com.
 
 ## Android
 
-The app is the same game and can do the same as the Windows game: accounts, updates, and a match on the same network, also a phone against a computer. It goes online only for the account, online matches and the update check, and it asks for nothing private.
+The app is the same game and can do the same as the Windows game: accounts, updates, and a match on the same network, also a phone against a computer. It goes online only for the account, online matches, the match counter and the update check, and it asks for nothing private.
 
 ## License
 

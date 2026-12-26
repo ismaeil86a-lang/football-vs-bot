@@ -18,7 +18,7 @@ async function launch(env = {}, at = port) {
       const run = js => new Promise((r, j) => { ws.onmessage = m => { const x = JSON.parse(m.data).result; x?.exceptionDetails ? j(Error(x.exceptionDetails.exception?.description || 'page error')) : r(x?.result?.value); }; ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression: js, returnByValue: true, awaitPromise: true } })); });
       if (await run('!!window.footballTest')) {
         await run("if(!document.getElementById('age')?.hidden&&footballTest.ageSet){footballTest.ageSet(30);document.getElementById('agego').click();document.getElementById('agego').click()}"); await wait(200); await run("if(document.getElementById('cons')?.hidden===false){for(const k of['cona','conb'])document.getElementById(k).click();document.getElementById('consgo').click()}"); // the age question comes once, before everything else
-        await run('footballTest.film&&footballTest.filmEnd()'); return run; } // 4.1 opened with a film
+        await run("{const b=document.getElementById('cntb');if(b&&localStorage.getItem('fvb-count')!=='0')b.click()}"); await run('footballTest.film&&footballTest.filmEnd()'); return run; } // 4.1 opened with a film
     } catch {}
   }
   throw Error('the game did not start');
@@ -30,7 +30,7 @@ async function appimage() {
   const page = async secs => { for (let i = 0; i < secs * 2; i++) { await wait(500); try {
     const p = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.url.includes('index.html')), ws = new WebSocket(p.webSocketDebuggerUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
     const run = js => new Promise(r => { ws.onmessage = m => r(JSON.parse(m.data).result?.result?.value); ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression: js, returnByValue: true, awaitPromise: true } })); });
-    if (await run('!!window.footballTest')) return run;
+    if (await run('!!window.footballTest')) return run; // nobody plays here, so nothing is counted
   } catch {} } throw Error('the AppImage did not start'); };
   try {
     const run = await page(60); check(true, 'the AppImage opens by itself, version ' + await run('desktop.version()'));

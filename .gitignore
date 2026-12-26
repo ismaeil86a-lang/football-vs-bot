@@ -3,3 +3,4 @@ dist/
 old/
 dist-android/
 *.p12
+graphify-out/
