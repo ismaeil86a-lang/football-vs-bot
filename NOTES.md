@@ -1,3 +1,22 @@
+**Rusty Striker 5.1.0: See you in court**
+
+- **Two ways out of a contract.** End it by agreement, for money. Or take the club to court, show the judge the unfair articles, and answer three questions
+- **18 coaches with a face and a temper.** One wants you fit, one loves goals, one sends you to bed early. Your club changes its coach every now and then, and the new one starts from zero with everybody
+- **New unfair contracts.** A club that owns your name, a wage paid in scarves, and calls at three in the night. Read before you sign, they are good proof for the judge
+- **Tell your story.** After court, or after the club throws you out, you can tell the world, give a calm interview, or take money and say nothing. A good story goes to number one on Bird
+- **Share a post as a picture.** Every post on Snapgoal and every news on Bird can be saved or sent to your friends as a picture, with the link of the game under it
+- **Six new events in the match:** a storm, sprinklers, moles, a trampoline, an ice cream van and a family of ducks
+- **Five choices for food, gym and social life**, all the same size
+- **Your club gives you a money man for free.** He is a modest man, and right a little more often than wrong
+- **Names have 12 characters at most**
+- **A perfect kick against a fireball now counts**
+- **Mails of the game:** the game tells you where to look when a mail does not come
+- **The game looks for an update every time it opens.** You see it on the first screen: either you have the newest version, or a big card with one button. Press it once, and the game downloads the update, installs it and opens again. Later is fine too, the red dot in Settings stays
+- **Big, clear messages at sign up and log in.** When something is wrong you now see it at once, in a big red box: what is wrong, why, and what to do. The wrong field turns red
+- **Is your name taken?** The game offers you a free one that is close to it. If the account is already yours, it takes you to the log in page
+- **The sign up page is wider on phones**
+- Some bugs have been laser beamed.
+
 **Rusty Striker 5.0.0: A bigger world**
 
 - **Your own player for Career life.** Make a face, a nose, ears, marks, a body, hair, hats, a name and a number, and change them whenever you like. Your player for Quick play and Online stays as it is

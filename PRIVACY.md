@@ -59,7 +59,7 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 
 ## Contact
 
-- Write to 1Rustysticker@gmail.com. Never send us your password.
+- Write to 1rustystriker@gmail.com. Never send us your password.
 
 ---
 
@@ -126,6 +126,6 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 
 ## التواصل
 
-- اكتب إلى 1Rustysticker@gmail.com. لا ترسل لنا كلمة السر أبدًا.
+- اكتب إلى 1rustystriker@gmail.com. لا ترسل لنا كلمة السر أبدًا.
 
 </div>

@@ -60,7 +60,7 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 
 ## Contact
 
-- Write to 1Rustysticker@gmail.com.
+- Write to 1rustystriker@gmail.com.
 
 ---
 
@@ -128,6 +128,6 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 
 ## التواصل
 
-- اكتب إلى 1Rustysticker@gmail.com.
+- اكتب إلى 1rustystriker@gmail.com.
 
 </div>

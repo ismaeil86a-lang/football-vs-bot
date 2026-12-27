@@ -67,6 +67,21 @@ public class Bridge {
   @JavascriptInterface public void lanLeave() { lan.leave(); listen(false); }
   @JavascriptInterface public void lanSend(String text) { if (text != null) lan.send(text); }
 
+  // ---- a picture for the other apps of the phone. It lies in the cache, and only the app the player picks may read it
+  @JavascriptInterface public void share(final String png, final String text) {
+    if (png == null || png.length() > 12000000) return;
+    new Thread() { @Override public void run() {
+      try {
+        try (FileOutputStream o = new FileOutputStream(Picture.file(app))) { o.write(android.util.Base64.decode(png, android.util.Base64.DEFAULT)); }
+        android.net.Uri u = android.net.Uri.parse("content://" + app.getPackageName() + ".picture/rusty-striker.png");
+        final android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_SEND).setType("image/png").putExtra(android.content.Intent.EXTRA_STREAM, u).putExtra(android.content.Intent.EXTRA_TEXT, text == null ? "" : text).addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        i.setClipData(android.content.ClipData.newRawUri("", u));
+        final android.content.Intent c = android.content.Intent.createChooser(i, null).addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        app.runOnUiThread(new Runnable() { @Override public void run() { try { app.startActivity(c); } catch (RuntimeException e) { app.tell("share", "0"); } } });
+      } catch (Exception e) { app.tell("share", "0"); }
+    } }.start();
+  }
+
   // ---- an update. Android itself checks that it is signed with the same key, and asks the player
   File apk() { return new File(app.getCacheDir(), "update.apk"); }
 

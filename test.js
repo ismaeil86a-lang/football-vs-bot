@@ -96,6 +96,12 @@ async function accounts() { // needs the Firebase emulators: firebase emulators:
   const srv = require('./server.js')({ apiKey: 'test', projectId: 'demo-fvb' }, { auth: '127.0.0.1:9099', db: '127.0.0.1:8080' });
   const me = await srv('login', 'keeper_1', 'saves123'), thief = await srv('signup', 'thief_01', 'stealing', '{}');
   check(!(await srv('read', { ...thief.acct, uid: me.acct.uid })).ok && !(await srv('write', { ...thief.acct, uid: me.acct.uid }, '{}')).ok, 'other players cannot read or change your save');
+  // signing up twice, or with a save that cannot be written
+  check((await srv('signup', 'keeper_1', 'saves123', '{}')).error === 'mine' && (await srv('signup', 'keeper_1', 'saves124', '{}')).error === 'taken', 'signing up again with the right password says that the account is yours');
+  const big = await srv('signup', 'half_01', 'halfmade1', 'x'.repeat(200000)), once = await srv('signup', 'half_01', 'halfmade1', '{"coins":5}');
+  check(!big.ok && once.ok && (await srv('login', 'half_01', 'halfmade1')).save === '{"coins":5}', 'a sign up that failed does not keep the name (' + big.error + ')');
+  await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signUp?key=test', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: 'half_02@players.example.com', password: 'halfmade2', returnSecureToken: true }) });
+  check((await srv('signup', 'half_02', 'halfmade9', '{}')).error === 'taken' && (await srv('signup', 'half_02', 'halfmade2', '{"coins":6}')).ok && (await srv('login', 'half_02', 'halfmade2')).save === '{"coins":6}', 'an account that an older game left half made can be finished');
   // the password can only be changed with a code from the mail
   const set = o => Object.entries(o).map(([k, v]) => `document.getElementById('${k}').value='${v}'`).join(';') + ';', press1 = id => `document.getElementById('${id}').click();`, says = (re, what) => wait1(run, `${re}.test(${say})`, what);
   await run("document.querySelector('#nav [data-t=account],#ac1').click()"); await wait1(run, there('mailfold'), 'the account page');
