@@ -6,11 +6,30 @@
 - **Prices go up with the years.** Every league has its own number, from 1% to 8% a season, and Bird shows you all of them. New contracts pay more too
 - **Food, gym, social life, clothes and cars cost more** than before
 - **16 helpers with a name, a suit and a flaw.** Four agents, lawyers, accountants and money experts. Tap one to see what they can do, what they cost a week and what is wrong with them
+- **Harder contracts.** Every trap has a harmless twin with the same name, the words are friendlier, and big clubs hide something in the small print. Read to the end
+- **The signature you draw stays on your device.** It is no longer part of your save
+- **Your pay grows with you.** Every winter and every summer your club looks at your fame and your match ratings. Play well and it may send new papers before the old ones end. Play badly and it lets you go, and some clubs simply have little money
+- **The museum of your club.** Win the league, a cup, the Golden Planet or the Viva award, and your picture goes on the wall in a short film, with the reason on a brass sign beside it. Ten pictures for each club, and they stay when you leave
+- **A free day before every match.** Train and get closer to the next rating point, but with tired legs. Go to the massage robot and run faster tomorrow. Or stay at home
+- **You get older.** From 31 you run a little slower every year, and it shows a little in your face. After 32 few clubs take a new player, but famous ones and those who were stars at 21 have it easier
+- **The films in Career life fill the whole screen**, and the words come after them
+- **Homes for rent.** A map of areas for every country, cheap and expensive ones, and a price for each match. Pay late twice and you are out
+- **Your own house.** Buy land: a small plot between two houses is cheap, a big one by the sea or on the mountain is not. Then sit down with three people. Your lawyer reads the papers, and may want extra money for it. A builder puts up one of six houses, from the wooden house to the castle, and a designer does the rooms. Your accountant tells you what you can pay. Cheap builders are cheap, until the kitchen rains. Watch the house grow after every match, then move in, rent it out or sell it
+- **Walk through your own house.** See it cut open, with every room and the garden behind it. 79 things to buy, drag and use: jump into the pool, sleep, run on the treadmill, or let the cat take over. Turn empty rooms into a gym, a cinema, a music room or a throne room. A cheap designer means tape on the sofa and flowers on the wall, a good one means chandeliers
+- **Parties at home.** Your own house has space for guests. Pick one of seven parties, from pizza to the big gala, the guests and the food. Then something always happens: the goalkeeper carries the sofa to the pool, a robot plugs itself into the cake, the goat eats the guest list. You decide what to do, and in the morning you get your stars
+- **Friends.** Your team, your family, the neighbours and famous people. The closer they are, the better your mood, the trust of the coach and your followers, and the faster rumours die
+- **Bodycare.** Shower, skin, hair, legs and sleep: do nothing, do it cheaply, or live like a professional. Professionals get hurt less, stay fast for longer and earn more with adverts. Cheap things go wrong now and then, and you may be green for one match
+- **Rumours.** People tell stories about you: a wig, two left feet, the sandwich of the coach. A rumour pulls your mood down, and in a bad mood you are slower. Tell the truth, ask your lawyer, make a joke, or invite your friends. With a good social life rumours hardly begin
+- **Moments at home.** Post them on Snapgoal: the first evening, the leak in the kitchen, the goat of the neighbour. The news channels on Bird write about your home too, with a photographer in the bushes
+- **All houses are drawn new**, and Snapgoal has a new look
+- **Career life has four menus** instead of twelve buttons: Season, Phone, Money, My life
 - **Investing** has its own page: eight long plans that run for 1 to 6 seasons, from the savings book to the theme park, and shares pay you every May if you keep them
 - **30 new clothes from 6 new brands, and 15 new cars**
 - **Online** is easier to read: purple for Ranked, yellow for Unranked, green for a friend on the same Wi-Fi, and a small ping at the left during the match
+- **Bird looks like a real app now**, with faces, a search page and your own page
 - **More nonsense on Bird:** 20 new stories and 17 new running jokes, some of them about you
 - Career matches look like television now, and the cup of the countries is called the Kettle Cup
+- **The Arabic version tells its own jokes now**, and does not translate the English ones word for word
 - Many long texts are shorter
 - Some bugs have been laser beamed.
 
