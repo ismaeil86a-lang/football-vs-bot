@@ -1,6 +1,6 @@
 # Rusty Striker: terms of use
 
-Last changed on 26 December 2026. The same text is in the game, in Settings.
+Last changed on 27 December 2026. The same text is in the game, in Settings.
 
 ## The agreement
 
@@ -22,7 +22,7 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 
 - Keep your password to yourself. What happens with your account is up to you.
 - You can delete it at any time on the Account page.
-- Without a linked email nobody can bring a forgotten password back.
+- Without a linked email or Google account nobody can bring a forgotten password back.
 
 ## Player names
 

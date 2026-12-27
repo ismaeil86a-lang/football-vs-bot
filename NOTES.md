@@ -1,3 +1,12 @@
+**Rusty Striker 5.4.0: Never lose him again**
+
+- **Link your account with Google.** Open Account, press Link with Google and choose your Google account in the browser. In the Windows, Linux and Android game
+- **Forgot your password?** Press Log in with Google and choose a new one. No mail, no code
+- **Four of everything.** Every company for glasses, shoes and jewellery in Career life now has four things to sell, with a new jeweller, and you see the shoes from close up
+- **A real seat on the bench.** You sit with your team until you come on, and at your club it is always the same team mate who plays for you
+- **Your lawyer sits down with the club.** If a contract has more than one trap, your lawyer goes for all the bad ones, in a film of its own. If one stays, you decide: stay with the club or look for another one
+- Some bugs have been laser beamed.
+
 **Rusty Striker 5.3.0: Say cheese**
 
 - **An invisible wall above every goal.** The ball cannot fly over or behind the goals any more. It bounces off a wall you cannot see
