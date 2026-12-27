@@ -1,3 +1,16 @@
+**Rusty Striker 5.3.0: Say cheese**
+
+- **An invisible wall above every goal.** The ball cannot fly over or behind the goals any more. It bounces off a wall you cannot see
+- **The bot fights back.** Win three times in a row on one level and the bot gets better, step by step, in Quick play and in Career life. One loss calms it down
+- **Photo sessions.** Some companies want pictures and not a film: listen to the photographer, choose three poses, and get more for good pictures. Sometimes you must post one on Snapgoal
+- **Adverts that make people angry.** Some companies pay more because nobody likes them. A good lawyer warns you before you sign
+- **Massage every day.** Choose how much you spend each week: a cousin with strong hands, a massage gun, an electric chair or two professionals. You run faster and get hurt less
+- **Twenty new made-up brands in Career life.** Ten for watches, from €15 to €1.5M, and ten more for glasses, shoes, jewellery, hats and bags
+- **Special cards.** Win The Golden Planet or the Viva award in Career life and you get its card for Quick play. Every division you reach in Ranked gives you a card too
+- **A new album.** Chapters with their own page, your newest pictures on top, and every picture opens big. Three new ones to find
+- **Every player has a name.** From 3 to 12 letters
+- Some bugs have been laser beamed.
+
 **Rusty Striker 5.2.1**
 
 - **Season goals in Career life pay half.** They brought too much money, almost like a second wage
