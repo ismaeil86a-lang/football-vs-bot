@@ -1,3 +1,8 @@
+**Rusty Striker 5.2.1**
+
+- **Season goals in Career life pay half.** They brought too much money, almost like a second wage
+- Some bugs have been laser beamed.
+
 **Rusty Striker 5.2.0: Three lives**
 
 - **Three careers at once.** Career life now shows all three places. Start a new career in a free one, and the others wait for you
