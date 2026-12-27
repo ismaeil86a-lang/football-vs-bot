@@ -1,3 +1,12 @@
+**Rusty Striker 5.2.0: Three lives**
+
+- **Three careers at once.** Career life now shows all three places. Start a new career in a free one, and the others wait for you
+- **A page for every career.** Tap one and see your player big, the table of your league next to him, and a green PLAY button that takes you straight into the next match
+- **Give each career a name**, so you know which one is which
+- **Ranked pays money.** Every point you win in Ranked brings €50 for the shop: €150 for a win, €100 for a win against a bot, €50 for a draw
+- **A red dot when you can buy something.** You see it on My player and on the Shop. Spend your money, and it goes
+- Some bugs have been laser beamed.
+
 **Rusty Striker 5.1.1**
 
 - Some bugs have been laser beamed.

@@ -12,7 +12,7 @@ Online: Ranked (needs an account; 10 divisions, seasons of 10 matches, no random
 
 Career life is open from the start: 95 made-up clubs in five leagues, your own player, weekly wages, contracts with traps, weekly bills, prices that rise, long investments, season goals, clothes, cars, awards, cups, press, a photo app, a news app and fame. The money in it is only game money.
 
-The euros in the shop are game money. They are won in matches and cannot be bought. Every club, company, car, award and famous person in the game is made up, and the kits are only colours and patterns. If something looks like real life, it is by accident.
+The euros in the shop are game money. They are won in matches against the bot and in Ranked, and cannot be bought. Every club, company, car, award and famous person in the game is made up, and the kits are only colours and patterns. If something looks like real life, it is by accident.
 
 Bird, the news app in Career life, invents every story, country, flag and channel. The pictures are drawings, and nothing is loaded from the internet.
 
