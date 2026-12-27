@@ -1,3 +1,7 @@
+**Rusty Striker 5.1.1**
+
+- Some bugs have been laser beamed.
+
 **Rusty Striker 5.1.0: See you in court**
 
 - **Two ways out of a contract.** End it by agreement, for money. Or take the club to court, show the judge the unfair articles, and answer three questions
