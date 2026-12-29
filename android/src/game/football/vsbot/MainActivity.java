@@ -105,6 +105,18 @@ public class MainActivity extends Activity {
       | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
   }
 
+  String askedNotes;
+  /** May the game show notifications? Android 13 and newer ask the player. */
+  void askNotes(String id) {
+    if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+      askedNotes = id; requestPermissions(new String[] {"android.permission.POST_NOTIFICATIONS"}, 7);
+    } else tell(id, Remind.allowed(this) ? "1" : "0");
+  }
+  @Override public void onRequestPermissionsResult(int code, String[] what, int[] said) {
+    if (code != 7 || askedNotes == null) return;
+    tell(askedNotes, said.length > 0 && said[0] == PackageManager.PERMISSION_GRANTED ? "1" : "0"); askedNotes = null;
+  }
+
   @Override public void onWindowFocusChanged(boolean on) { super.onWindowFocusChanged(on); if (on) full(); }
   @Override protected void onPause() { web.evaluateJavascript("window.appPause&&appPause(1)", null); web.onPause(); super.onPause(); }
   @Override protected void onResume() { super.onResume(); web.onResume(); web.evaluateJavascript("window.appPause&&appPause(0)", null); }

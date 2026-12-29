@@ -1,3 +1,8 @@
+**Rusty Striker 5.5.0: Come and play**
+
+- **Daily reminders.** The game asks once if it may remind you. One short note a day, two on Mondays: today's challenge, a quick match, your career, the new weekly tasks. Turn them off any time in Settings
+- On Android, Windows (the Setup) and Linux (the AppImage), also when the game is closed. On a computer the note comes when you log in. The game in the browser has no reminders
+
 **Rusty Striker 5.4.1: Your thumbs, your rules**
 
 - **Move the touch buttons.** Open Settings, press Move the touch buttons and drag each one where it suits your phone. You can make them bigger or smaller, and put them back as they were

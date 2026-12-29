@@ -61,6 +61,11 @@ public class Bridge {
     return t.renameTo(f);
   }
 
+  // ---- the daily reminder
+  @JavascriptInterface public void notifyPlan(String list) { if (list != null && list.length() < 20000) Remind.keep(app, list); }
+  @JavascriptInterface public void notifyAsk(final String id) { app.runOnUiThread(new Runnable() { @Override public void run() { app.askNotes("r" + id); } }); }
+  @JavascriptInterface public void notifyNow() { if (app.debug) Remind.show(app, "test note", "from the test"); }
+
   // ---- a match with somebody on the same network
   @JavascriptInterface public void lanHost(final String id) { new Thread() { @Override public void run() { listen(true); String r = lan.host(); if (r.startsWith("!")) listen(false); app.tell("r" + id, r); } }.start(); }
   @JavascriptInterface public void lanJoin(final String id, final String code) { new Thread() { @Override public void run() { app.tell("r" + id, lan.join(code)); } }.start(); }
