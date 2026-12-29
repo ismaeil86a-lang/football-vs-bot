@@ -1,3 +1,40 @@
+**Rusty Striker 5.5.0: Come and play**
+
+- **Daily reminders.** The game asks once if it may remind you. One short note a day, two on Mondays: today's challenge, a quick match, your career, the new weekly tasks. Turn them off any time in Settings
+- On Android, Windows (the Setup) and Linux (the AppImage), also when the game is closed. On a computer the note comes when you log in. The game in the browser has no reminders
+
+**Rusty Striker 5.4.1: Your thumbs, your rules**
+
+- **Move the touch buttons.** Open Settings, press Move the touch buttons and drag each one where it suits your phone. You can make them bigger or smaller, and put them back as they were
+- **Richer colours.** A brighter pitch with light and shade, deeper skies and shinier boards
+
+**Rusty Striker 5.4.0: Never lose him again**
+
+- **Link your account with Google.** Open Account, press Link with Google and choose your Google account in the browser. In the Windows, Linux and Android game
+- **Forgot your password?** Press Log in with Google and choose a new one. No mail, no code
+- **Four of everything.** Every company for glasses, shoes and jewellery in Career life now has four things to sell, with a new jeweller, and you see the shoes from close up
+- **A real seat on the bench.** You sit with your team until you come on, and at your club it is always the same team mate who plays for you
+- **Your lawyer sits down with the club.** If a contract has more than one trap, your lawyer goes for all the bad ones, in a film of its own. If one stays, you decide: stay with the club or look for another one
+- Some bugs have been laser beamed.
+
+**Rusty Striker 5.3.0: Say cheese**
+
+- **An invisible wall above every goal.** The ball cannot fly over or behind the goals any more. It bounces off a wall you cannot see
+- **The bot fights back.** Win three times in a row on one level and the bot gets better, step by step, in Quick play and in Career life. One loss calms it down
+- **Photo sessions.** Some companies want pictures and not a film: listen to the photographer, choose three poses, and get more for good pictures. Sometimes you must post one on Snapgoal
+- **Adverts that make people angry.** Some companies pay more because nobody likes them. A good lawyer warns you before you sign
+- **Massage every day.** Choose how much you spend each week: a cousin with strong hands, a massage gun, an electric chair or two professionals. You run faster and get hurt less
+- **Twenty new made-up brands in Career life.** Ten for watches, from €15 to €1.5M, and ten more for glasses, shoes, jewellery, hats and bags
+- **Special cards.** Win The Golden Planet or the Viva award in Career life and you get its card for Quick play. Every division you reach in Ranked gives you a card too
+- **A new album.** Chapters with their own page, your newest pictures on top, and every picture opens big. Three new ones to find
+- **Every player has a name.** From 3 to 12 letters
+- Some bugs have been laser beamed.
+
+**Rusty Striker 5.2.1**
+
+- **Season goals in Career life pay half.** They brought too much money, almost like a second wage
+- Some bugs have been laser beamed.
+
 **Rusty Striker 5.2.0: Three lives**
 
 - **Three careers at once.** Career life now shows all three places. Start a new career in a free one, and the others wait for you

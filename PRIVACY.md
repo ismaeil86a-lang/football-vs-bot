@@ -1,6 +1,6 @@
 # Rusty Striker: your privacy
 
-Last changed on 26 December 2026. The same text is in the game, in Settings.
+Last changed on 27 December 2026. The same text is in the game, in Settings.
 
 ## In short
 
@@ -16,6 +16,7 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 
 - We keep your player name, your progress in the game and your password. The password is kept scrambled, and we cannot read it.
 - Only if you want: your email. It is used to log in and to send you a new password, for nothing else.
+- Only if you want: a link with Google. The login service then also keeps the name, the email and the address of the picture of your Google account. The game uses them only to know that it is you, and other players never see them. We never get your Google password.
 - Accounts are stored at Google Firebase, which may keep them in Europe or in the USA.
 
 ## If you play online
@@ -34,7 +35,7 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 
 - Name, progress and results: without them, accounts and Ranked do not work, and you asked for them.
 - Counting matches and protection against cheating and attacks: we need them to keep the server running for everybody.
-- Your email and the technical report: only because you say yes. You can take that back at any time.
+- Your email, the link with Google and the technical report: only because you say yes. You can take that back at any time.
 - Google and Cloudflare also work in the USA. Their data protection terms cover data from Europe.
 
 ## Counting matches
@@ -51,7 +52,7 @@ Last changed on 26 December 2026. The same text is in the game, in Settings.
 ## Age
 
 - The game is for players from 13 years on. If a younger child has an account, a parent can delete it in the game or write to us, and we delete it.
-- If you are under 16, ask a parent before you link an email.
+- If you are under 16, ask a parent before you link an email or Google.
 
 ## Your rights
 

@@ -61,11 +61,33 @@ public class Bridge {
     return t.renameTo(f);
   }
 
+  // ---- the daily reminder
+  @JavascriptInterface public void notifyPlan(String list) { if (list != null && list.length() < 20000) Remind.keep(app, list); }
+  @JavascriptInterface public void notifyAsk(final String id) { app.runOnUiThread(new Runnable() { @Override public void run() { app.askNotes("r" + id); } }); }
+  @JavascriptInterface public void notifyNow() { if (app.debug) Remind.show(app, "test note", "from the test"); }
+
   // ---- a match with somebody on the same network
   @JavascriptInterface public void lanHost(final String id) { new Thread() { @Override public void run() { listen(true); String r = lan.host(); if (r.startsWith("!")) listen(false); app.tell("r" + id, r); } }.start(); }
   @JavascriptInterface public void lanJoin(final String id, final String code) { new Thread() { @Override public void run() { app.tell("r" + id, lan.join(code)); } }.start(); }
   @JavascriptInterface public void lanLeave() { lan.leave(); listen(false); }
   @JavascriptInterface public void lanSend(String text) { if (text != null) lan.send(text); }
+
+  // ---- a login with Google. Google allows it only in a real browser, so the page is opened there
+  volatile Google google;
+  @JavascriptInterface public void googleStop() { Google g = google; if (g != null) g.stop(); }
+  @JavascriptInterface public void google(final String id, final String more) {
+    googleStop();
+    new Thread() { @Override public void run() {
+      String r = "!gopen";
+      try {
+        java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream(); byte[] q = new byte[8192];
+        try (InputStream in = app.getAssets().open("app/google.html")) { for (int n; (n = in.read(q)) > 0; ) b.write(q, 0, n); }
+        Google g = google = new Google(b.toByteArray());
+        try { app.startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(g.link(more)))); r = g.answer(); if (r.isEmpty()) r = "!gstop"; } finally { g.stop(); }
+      } catch (Exception e) { /* no browser on this phone */ }
+      app.tell("r" + id, r);
+    } }.start();
+  }
 
   // ---- a picture for the other apps of the phone. It lies in the cache, and only the app the player picks may read it
   @JavascriptInterface public void share(final String png, final String text) {
