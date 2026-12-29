@@ -1,5 +1,7 @@
 **Rusty Striker 5.5.1: Feet up, not floating**
 
+- **The big picture of the fans is rarer now**, so it feels special when it goes up. If you have a club in Career life, its crest is on your fans' picture in Quick play too
+
 **Bug hunt**
 
 Some bugs have been laser beamed.
