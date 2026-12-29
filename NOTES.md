@@ -1,3 +1,8 @@
+**Rusty Striker 5.4.1: Your thumbs, your rules**
+
+- **Move the touch buttons.** Open Settings, press Move the touch buttons and drag each one where it suits your phone. You can make them bigger or smaller, and put them back as they were
+- **Richer colours.** A brighter pitch with light and shade, deeper skies and shinier boards
+
 **Rusty Striker 5.4.0: Never lose him again**
 
 - **Link your account with Google.** Open Account, press Link with Google and choose your Google account in the browser. In the Windows, Linux and Android game
