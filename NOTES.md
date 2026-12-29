@@ -1,3 +1,19 @@
+**Rusty Striker 5.6.0: A ground that lives**
+
+- **A new look.** Soft shadows, outlines, dust, grass and splashes. A net that catches the ball, a wave in the crowd, big flags, floodlights, a wet pitch with puddles and a camera that leans in
+- **Every super shot has its own move.** Fire leaves flames on the grass, ice leaves patches you slide on. The banana shot is now the Cyclone shot
+- **A skeleton for the players:** knees, elbows and hands, arms that move in a jump, and a kick you can see
+- **Headers.** Jump and press shoot with the ball at your head
+- **Real dinosaurs** in Dino valley. Stay out of their way
+- **A power cut** that comes slowly, with the lights of the fans' phones
+- **Your phone shakes** with the Fireshot, the crowd's wave, the dinosaurs and more
+- **A stronger password** for a new account, with a list that ticks as you type
+- A bigger mark that jumps when there is something you can buy
+
+**Bug hunt**
+
+Some bugs have been laser beamed.
+
 **Rusty Striker 5.5.1: Feet up, not floating**
 
 - **The big picture of the fans is rarer now**, so it feels special when it goes up. If you have a club in Career life, its crest is on your fans' picture in Quick play too

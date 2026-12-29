@@ -81,23 +81,23 @@ async function accounts() { // needs the Firebase emulators: firebase emulators:
   await run("document.getElementById('firstgo').click();footballTest.save={...footballTest.save,coins:900}");
   check(await run(`document.getElementById('hub').hidden&&!document.getElementById('tut').hidden`), 'a new player starts with the tutorial, not with an account');
   await run("document.getElementById('tutx').click();footballTest.askAcc()"); check(await run(`!document.getElementById('hub').hidden&&${there('signup')}`), 'the account page');
-  await run("document.getElementById('acname').value='keeper_1';document.getElementById('acpw').value='saves123';document.getElementById('signup').click()"); await wait1(run, `/save the password and tick/.test(${say})`, 'the tick'); check(true, 'without an email the password has to be saved');
-  await run(form('keeper_1', 'saves123', 'signup')); await wait1(run, there('logout'), 'sign up'); check(true, 'an account can be made');
+  await run("document.getElementById('acname').value='keeper_1';document.getElementById('acpw').value='Saves12!x';document.getElementById('signup').click()"); await wait1(run, `/save the password and tick/.test(${say})`, 'the tick'); check(true, 'without an email the password has to be saved');
+  await run(form('keeper_1', 'Saves12!x', 'signup')); await wait1(run, there('logout'), 'sign up'); check(true, 'an account can be made');
   await run("footballTest.buy('cairo')"); await wait1(run, 'footballTest.synced', 'sync'); check(true, 'buying is saved on the server');
   await run("document.getElementById('logout').click()"); check(await run(`/Do you know the password/.test(${say})&&!!footballTest.acct`), 'log out asks whether the password is saved'); await run("document.getElementById('logout').click()"); await wait1(run, there('login'), 'log out'); check(await run('footballTest.save.coins') === 900, 'log out goes back to the save of this computer');
-  await run(form('keeper_1', 'other1234', 'signup')); await wait1(run, `/taken/.test(${say})`, 'taken'); check(true, 'a taken name is refused');
+  await run(form('keeper_1', 'Other123!', 'signup')); await wait1(run, `/taken/.test(${say})`, 'taken'); check(true, 'a taken name is refused');
   await run(form('keeper_1', 'wrongpass', 'login')); await wait1(run, `/Wrong/.test(${say})`, 'wrong'); check(true, 'a wrong password is refused');
   kill(); await wait(1500); fs.rmSync(data, { recursive: true, force: true }); fs.mkdirSync(data); // another computer
-  run = await launch(env); await run("document.getElementById('firstlog').click()"); await run(form('keeper_1', 'saves123', 'login')); await wait1(run, there('logout'), 'log in');
+  run = await launch(env); await run("document.getElementById('firstlog').click()"); await run(form('keeper_1', 'Saves12!x', 'login')); await wait1(run, there('logout'), 'log in');
   check(await run('footballTest.save.coins===750&&!!footballTest.save.own.cairo'), 'the progress is there on another computer');
   await run("footballTest.sell('cairo')"); await wait1(run, 'footballTest.synced', 'sync'); kill(); await wait(1500);
   run = await launch(env); check(await run("footballTest.acct.name==='keeper_1'&&footballTest.save.coins===825"), 'still logged in after a sudden kill');
   // somebody else must not get in
   const srv = require('./server.js')({ apiKey: 'test', projectId: 'demo-fvb' }, { auth: '127.0.0.1:9099', db: '127.0.0.1:8080' });
-  const me = await srv('login', 'keeper_1', 'saves123'), thief = await srv('signup', 'thief_01', 'stealing', '{}');
+  const me = await srv('login', 'keeper_1', 'Saves12!x'), thief = await srv('signup', 'thief_01', 'stealing', '{}');
   check(!(await srv('read', { ...thief.acct, uid: me.acct.uid })).ok && !(await srv('write', { ...thief.acct, uid: me.acct.uid }, '{}')).ok, 'other players cannot read or change your save');
   // signing up twice, or with a save that cannot be written
-  check((await srv('signup', 'keeper_1', 'saves123', '{}')).error === 'mine' && (await srv('signup', 'keeper_1', 'saves124', '{}')).error === 'taken', 'signing up again with the right password says that the account is yours');
+  check((await srv('signup', 'keeper_1', 'Saves12!x', '{}')).error === 'mine' && (await srv('signup', 'keeper_1', 'saves124', '{}')).error === 'taken', 'signing up again with the right password says that the account is yours');
   const big = await srv('signup', 'half_01', 'halfmade1', 'x'.repeat(200000)), once = await srv('signup', 'half_01', 'halfmade1', '{"coins":5}');
   check(!big.ok && once.ok && (await srv('login', 'half_01', 'halfmade1')).save === '{"coins":5}', 'a sign up that failed does not keep the name (' + big.error + ')');
   await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signUp?key=test', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: 'half_02@players.example.com', password: 'halfmade2', returnSecureToken: true }) });
@@ -105,31 +105,31 @@ async function accounts() { // needs the Firebase emulators: firebase emulators:
   // the password can only be changed with a code from the mail
   const set = o => Object.entries(o).map(([k, v]) => `document.getElementById('${k}').value='${v}'`).join(';') + ';', press1 = id => `document.getElementById('${id}').click();`, says = (re, what) => wait1(run, `${re}.test(${say})`, what);
   await run("document.querySelector('#nav [data-t=account],#ac1').click()"); await wait1(run, there('mailfold'), 'the account page');
-  check(await run(`!${there('pwcode')}&&!${there('pwnew')}`) && (await srv('password', me.acct, 'saves123', 'evil12345')).error === 'offline', 'without an email there is no way to change the password');
+  check(await run(`!${there('pwcode')}&&!${there('pwnew')}`) && (await srv('password', me.acct, 'Saves12!x', 'evil12345')).error === 'offline', 'without an email there is no way to change the password');
   // a new player name: the same password and progress, and the old name is free again
   const rename = async (n, p) => { await run("document.getElementById('newname')||document.getElementById('namefold')?.click()"); await run(set({ newname: n, namepw: p }) + press1('namego')); };
-  await run("footballTest.save={...footballTest.save,coins:1111}"); await rename('a_1', 'saves123'); await says('/three letters/', 'too few letters');
+  await run("footballTest.save={...footballTest.save,coins:1111}"); await rename('a_1', 'Saves12!x'); await says('/three letters/', 'too few letters');
   await rename('goalie_7', 'nonsense'); await says('/Wrong password/', 'rename with a wrong password'); check(await run("footballTest.acct.name==='keeper_1'"), 'a new name needs three letters and the password');
-  await rename('thief_01', 'saves123'); await says('/taken/', 'rename to a taken name');
-  await rename('goalie_7', 'saves123'); await says('/Your name is goalie_7 now/', 'rename'); await wait1(run, 'footballTest.synced', 'sync');
-  { const n = await srv('login', 'goalie_7', 'saves123'); check(n.ok && JSON.parse(n.save).coins === 1111 && (await srv('login', 'keeper_1', 'saves123')).error === 'wrong', 'the new name logs in with everything, the old one is gone'); }
-  await rename('keeper_1', 'saves123'); await says('/Your name is keeper_1 now/', 'rename back'); await wait1(run, 'footballTest.synced', 'sync'); check(true, 'a name that was given up can be taken again');
+  await rename('thief_01', 'Saves12!x'); await says('/taken/', 'rename to a taken name');
+  await rename('goalie_7', 'Saves12!x'); await says('/Your name is goalie_7 now/', 'rename'); await wait1(run, 'footballTest.synced', 'sync');
+  { const n = await srv('login', 'goalie_7', 'Saves12!x'); check(n.ok && JSON.parse(n.save).coins === 1111 && (await srv('login', 'keeper_1', 'Saves12!x')).error === 'wrong', 'the new name logs in with everything, the old one is gone'); }
+  await rename('keeper_1', 'Saves12!x'); await says('/Your name is keeper_1 now/', 'rename back'); await wait1(run, 'footballTest.synced', 'sync'); check(true, 'a name that was given up can be taken again');
   // an email can be linked: a mail, a link in it, and the account is safer
   const mails = async () => (await (await fetch('http://127.0.0.1:9099/emulator/v1/projects/demo-fvb/oobCodes')).json()).oobCodes, open1 = async m => fetch(m.oobLink);
-  await run(press1('mailfold')); await run(set({ mailto: 'not a mail', mailpw: 'saves123' }) + press1('mailgo')); await says('/not look like an email/', 'bad address');
-  await run(set({ mailto: 'keeper@test.example', mailpw: 'saves123' }) + press1('mailgo')); await wait1(run, there('mailok'), 'the mail'); check(true, 'the game asks for the link in the mail');
-  await run(set({ mailpw: 'saves123' }) + press1('mailok')); await says('/Not linked yet/', 'too early'); check(true, 'nothing is linked before the link was opened');
+  await run(press1('mailfold')); await run(set({ mailto: 'not a mail', mailpw: 'Saves12!x' }) + press1('mailgo')); await says('/not look like an email/', 'bad address');
+  await run(set({ mailto: 'keeper@test.example', mailpw: 'Saves12!x' }) + press1('mailgo')); await wait1(run, there('mailok'), 'the mail'); check(true, 'the game asks for the link in the mail');
+  await run(set({ mailpw: 'Saves12!x' }) + press1('mailok')); await says('/Not linked yet/', 'too early'); check(true, 'nothing is linked before the link was opened');
   await open1((await mails()).filter(m => m.requestType === 'VERIFY_AND_CHANGE_EMAIL').at(-1));
   await run("footballTest.save={...footballTest.save,coins:4321,n:footballTest.save.n+1}");
-  await run(set({ mailpw: 'saves123' }) + press1('mailok')); await says('/Your email is linked/', 'linked'); await wait1(run, 'footballTest.synced', 'sync');
+  await run(set({ mailpw: 'Saves12!x' }) + press1('mailok')); await says('/Your email is linked/', 'linked'); await wait1(run, 'footballTest.synced', 'sync');
   check(await run("footballTest.acct.mail==='keeper@test.example'&&footballTest.acct.name==='keeper_1'&&footballTest.save.coins===4321"), 'the email is linked and the newest progress stays');
-  const back = await srv('login', 'keeper@test.example', 'saves123'); check(back.ok && back.acct.name === 'keeper_1' && JSON.parse(back.save).coins === 4321, 'the email logs in and brings name and progress');
-  await rename('goalie_9', 'saves123'); await says('/Your name is goalie_9 now/', 'rename with an email'); { const n = await srv('login', 'keeper@test.example', 'saves123'); check(n.ok && n.acct.name === 'goalie_9' && JSON.parse(n.save).coins === 4321, 'with an email the name changes too, and the email still logs in'); }
+  const back = await srv('login', 'keeper@test.example', 'Saves12!x'); check(back.ok && back.acct.name === 'keeper_1' && JSON.parse(back.save).coins === 4321, 'the email logs in and brings name and progress');
+  await rename('goalie_9', 'Saves12!x'); await says('/Your name is goalie_9 now/', 'rename with an email'); { const n = await srv('login', 'keeper@test.example', 'Saves12!x'); check(n.ok && n.acct.name === 'goalie_9' && JSON.parse(n.save).coins === 4321, 'with an email the name changes too, and the email still logs in'); }
   // a new password: the code from the mail comes first
-  await run(press1('pwcode')); await says('/Mail sent/', 'the code'); await run(set({ pwnew: 'gloves456' }) + press1('pwgo')); await says('/not the new password yet/', 'too early'); check((await srv('login', 'keeper@test.example', 'saves123')).ok, 'nothing changes before the code was used');
+  await run(press1('pwcode')); await says('/Mail sent/', 'the code'); await run(set({ pwnew: 'gloves456' }) + press1('pwgo')); await says('/not the new password yet/', 'too early'); check((await srv('login', 'keeper@test.example', 'Saves12!x')).ok, 'nothing changes before the code was used');
   const code = (await mails()).filter(m => m.requestType === 'PASSWORD_RESET').at(-1); await fetch(code.oobLink + '&newPassword=gloves456');
   await run(set({ pwnew: 'gloves456' }) + press1('pwgo')); await says('/new password works/', 'the new password'); await wait1(run, 'footballTest.synced', 'sync');
-  check((await srv('login', 'keeper@test.example', 'saves123')).error === 'wrong' && await run('footballTest.save.coins===4321'), 'the code changes the password and the progress stays');
+  check((await srv('login', 'keeper@test.example', 'Saves12!x')).error === 'wrong' && await run('footballTest.save.coins===4321'), 'the code changes the password and the progress stays');
   await fetch(code.oobLink + '&newPassword=again12345'); check((await srv('login', 'keeper@test.example', 'again12345')).error === 'wrong', 'the code works one time only');
   // a forgotten password
   check((await srv('forgot', 'nobody@test.example')).ok && (await srv('forgot', 'keeper@test.example')).ok, 'forgot password never tells who has an account');
@@ -153,15 +153,15 @@ async function accounts() { // needs the Firebase emulators: firebase emulators:
       if (!/signInWithPopup/.test(page) || no.join() !== '404,404,400') throw Error('google page ' + no); await fetch(u.origin + '/done?k=' + u.searchParams.get('k'), { method: 'POST', body: who(n) }); };
     await run(press1('ac1') + bye); await wait1(run, there('login'), 'log out'); await run(press1('glog')); await google('nobody'); await says('/No player belongs/', 'an unknown Google account'); check(true, 'a Google account without a player gets a clear answer');
     await run(press1('glog')); await wait1(run, there('gstop'), 'cancel'); await run(press1('gstop')); await says('/was not finished/', 'cancel'); url = ''; check(true, 'the way to Google can be cancelled');
-    await run(form('googler', 'forgets11', 'signup')); await wait1(run, there('goofold'), 'sign up'); await run(press1('goofold') + set({ goopw: 'nonsense1' }) + press1('googo')); await says('/Wrong password/', 'link needs the password');
-    await run(set({ goopw: 'forgets11' }) + press1('googo')); await google('gina'); await says('/Google is linked/', 'link'); check(await run("footballTest.acct.g===1&&footballTest.acct.name==='googler'"), 'an account can be linked with Google');
+    await run(form('googler', 'Forgets11!', 'signup')); await wait1(run, there('goofold'), 'sign up'); await run(press1('goofold') + set({ goopw: 'nonsense1' }) + press1('googo')); await says('/Wrong password/', 'link needs the password');
+    await run(set({ goopw: 'Forgets11!' }) + press1('googo')); await google('gina'); await says('/Google is linked/', 'link'); check(await run("footballTest.acct.g===1&&footballTest.acct.name==='googler'"), 'an account can be linked with Google');
     await run(press1('logout')); await wait1(run, there('login'), 'log out'); await run(press1('glog')); await google('gina'); await says('/Welcome back/', 'log in with Google'); check(await run("footballTest.acct.name==='googler'") && !/Real Name/.test(await run('JSON.stringify(footballTest.acct)')), 'log in with Google brings the player back, without the real name');
     await run(set({ pwnew: 'brandnew1' }) + press1('pwgo')); await google('other'); await says('/different Google account/', 'other account'); await run(set({ pwnew: 'brandnew1' }) + press1('pwgo')); await google('gina'); await says('/new password works/', 'new password');
-    check((await srv('login', 'googler', 'brandnew1')).acct.g === 1 && (await srv('login', 'googler', 'forgets11')).error === 'wrong', 'a forgotten password can be changed with Google');
+    check((await srv('login', 'googler', 'brandnew1')).acct.g === 1 && (await srv('login', 'googler', 'Forgets11!')).error === 'wrong', 'a forgotten password can be changed with Google');
     check((await srv('glink', (await srv('login', 'thief_01', 'stealing')).acct, who('gina'), 'stealing')).error === 'gused', 'one Google account belongs to one player');
     const mm = (await srv('login', 'googler', 'brandnew1')).acct; check((await srv('remove', mm, 'brandnew1')).ok && (await srv('google', who('gina'))).error === 'gnone', 'a deleted account is gone for Google too'); await run(press1('hubx')); kill(); await wait(1000); run = await launch(env); }
   // name, password and email in one go
-  await run(press1('ac1') + bye); await wait1(run, there('login'), 'log out'); await run("document.getElementById('tabnew').click();" + set({ acname: 'winger_1', acpw: 'crosses11', acmail: 'winger@test.example' }) + press1('signup'));
+  await run(press1('ac1') + bye); await wait1(run, there('login'), 'log out'); await run("document.getElementById('tabnew').click();" + set({ acname: 'winger_1', acpw: 'Crosses11!', acmail: 'winger@test.example' }) + press1('signup'));
   await says('/open the link in the mail/', 'account with an email'); check(await run(`${there('mailok')}&&${there('savedlog')}`), 'an account can be made with an email at once');
   await run(press1('hubx')); check(await run("!document.getElementById('hub').hidden"), 'leaving reminds you once to save the password'); await run(press1('hubx')); check(await run("document.getElementById('hub').hidden"), 'and only once');
 }

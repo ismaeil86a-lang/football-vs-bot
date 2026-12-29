@@ -58,9 +58,9 @@ const back = async () => { adb('shell', 'input', 'keyevent', '4'); await wait(12
   if (process.env.EMU) { // a real login over the network, on Google's test servers on this machine
     for (const q of ['9099', '8080']) adb('reverse', 'tcp:' + q, 'tcp:' + q);
     await run(`window.fvbNet={auth:'127.0.0.1:9099',db:'127.0.0.1:8080'};footballTest.connect()`); await wait(500); await run('document.getElementById("ac1").click()'); await wait(800);
-    await run(`document.getElementById('tabnew').click();for(const[k,v]of Object.entries({acname:'phone_1',acpw:'pocket12',acmail:'phone@test.example'}))document.getElementById(k).value=v`); await tap('#signup');
+    await run(`document.getElementById('tabnew').click();for(const[k,v]of Object.entries({acname:'phone_1',acpw:'Pocket12!',acmail:'phone@test.example'}))document.getElementById(k).value=v`); await tap('#signup');
     await until('!!footballTest.acct&&footballTest.synced', 'an account can be made on the phone'); shot('5-account');
-    const srv = require('../server.js')({ apiKey: 'test', projectId: 'demo-fvb' }, { auth: '127.0.0.1:9099', db: '127.0.0.1:8080' }), me = await srv('login', 'phone_1', 'pocket12');
+    const srv = require('../server.js')({ apiKey: 'test', projectId: 'demo-fvb' }, { auth: '127.0.0.1:9099', db: '127.0.0.1:8080' }), me = await srv('login', 'phone_1', 'Pocket12!');
     check(me.ok && JSON.parse(me.save).coins >= 777, 'a computer logs in to it and has the money of the phone'); for (let i = 0; i < 20 && !await run('document.getElementById("hub").hidden'); i++) { await run('document.getElementById("hubx").click()'); await wait(500); } // it stays open while the account is being saved
   }
   { // this computer joins a room that the phone opens: the same code as the Windows game
