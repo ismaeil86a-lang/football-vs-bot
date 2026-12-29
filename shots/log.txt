@@ -1,0 +1,80 @@
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+npm warn deprecated tar@6.2.1: Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated json-ptr@3.1.1: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated uuid@9.0.1: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+[31m[1m⬢  emulators:[22m[39m firebase-tools will drop support for Java version < 21 soon in firebase-tools@15. Please install a JDK at version 21 or above to get a compatible runtime.
+[36m[1mi  emulators:[22m[39m Starting emulators: auth, firestore
+[36m[1mi  emulators:[22m[39m Detected demo project ID "demo-fvb", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+[33m[1m⚠ [22m[39m It appears you are running in a CI environment. You can avoid downloading the Firestore Emulator repeatedly by caching the /home/runner/.cache/firebase/emulators directory.
+[36m[1mi  firestore:[22m[39m downloading cloud-firestore-emulator-v1.19.8.jar...
+
+[36m[1mi  firestore:[22m[39m Firestore Emulator logging to [1mfirestore-debug.log[22m
+[32m[1m✔  firestore:[22m[39m Firestore Emulator UI websocket is running on 9150.
+[36m[1mi [22m[39m Running script: [1mnode android/test.js dist-android/debug.apk shots dist-android/newer.apk[22m
+ok   the app asks for nothing private: CHANGE_WIFI_MULTICAST_STATE,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,REQUEST_INSTALL_PACKAGES,VIBRATE
+ok   wide screen with the finger layout
+     Mozilla/5.0 (Linux; Android 14; Android SDK built for x86_64 Build/UE1A.230829.036.A1; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36 FootballVsBotAndroid/5.5.0 802x393 @2.75
+ok   bundled fonts load
+ok   the recorded commentator is in the game
+ok   the age question comes before everything
+ok   then the terms and the privacy page
+ok   nobody can go on before both boxes are ticked
+ok   then you choose your player
+ok   a new player gets the tutorial first, not the account page
+ok   Skip leads to the menu
+ok   the menu asks once about reminders
+ok   reminders are on
+ok   the phone keeps the alarm of the next reminder
+ok   a reminder appears on the phone
+ok   the account page opens
+ok   the keyboard is open
+ok   you see what you type in acname
+ok   the keyboard closes with Back
+ok   the keyboard is open
+ok   you see what you type in acpw
+ok   typing arrives
+ok   the page is tall again without the keyboard
+ok   closing the account page leads to the menu
+ok   settings have the update check and the vibration
+ok   a picture can be shared with the other apps
+ok   and Back returns to the game
+ok   Back closes the settings
+ok   the language button works: ar
+ok   the language button works: en
+ok   a match starts
+ok   the right button moves the player
+     frames a second on this machine: 6
+ok   Back pauses the match
+ok   leaving the app pauses the match
+ok   back on the menu
+ok   Back on the menu leaves the game
+ok   the save stays after closing and installing again
+ok   the save is on the disk
+[36m[1mi [22m[39m To verify and change the email address from phone_1@players.example.com to phone@test.example, follow this link: http://127.0.0.1:9099/emulator/action?mode=verifyAndChangeEmail&lang=en&oobCode=255AXKNyH6wRp98i6UeGH1ihDzwyxz02tCQ7ZUJLuYTQBLiLNgssp8&apiKey=fake-api-key
+ok   an account can be made on the phone
+ok   a computer logs in to it and has the money of the phone
+ok   the phone can be reached from this computer
+     the game server answers: true
+ok   the phone opens a room
+     OK
+ok   a computer finds the room of the phone 
+ok   the match runs on both
+ok   the computer moves its player on the phone
+ok   the phone notices that the friend left
+ok   the game finds a new version
+ok   the menu shows the new version big
+ok   one press downloads it
+ok   Android asks before it installs
+ok   the new version is installed
+ok   it starts, and the save is still there
+ok   no crash
+all good
+[32m[1m✔ [22m[39m Script exited successfully (code 0)
+[36m[1mi  emulators:[22m[39m Shutting down emulators.
+[36m[1mi  firestore:[22m[39m Stopping Firestore Emulator
+[36m[1mi  auth:[22m[39m Stopping Authentication Emulator
+[36m[1mi  hub:[22m[39m Stopping emulator hub
+[36m[1mi  logging:[22m[39m Stopping Logging Emulator
+[33m[1m⚠  emulators:[22m[39m firebase-tools will drop support for Java version < 21 soon in firebase-tools@15. Please install a JDK at version 21 or above to get a compatible runtime.
