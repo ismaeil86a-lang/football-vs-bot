@@ -1,3 +1,9 @@
+**Rusty Striker 5.6.1: A harder head**
+
+**Bug hunt**
+
+Some bugs have been laser beamed.
+
 **Rusty Striker 5.6.0: A ground that lives**
 
 - **A new look.** Soft shadows, outlines, dust, grass and splashes. A net that catches the ball, a wave in the crowd, big flags, floodlights, a wet pitch with puddles and a camera that leans in
