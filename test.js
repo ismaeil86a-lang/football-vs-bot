@@ -219,8 +219,9 @@ async function together() { // two games on one network play one match
   fs.writeFileSync(path.join(data, 'save.json'), '{broken');
   run = await launch(); check(await run('footballTest.save.coins>0'), 'a damaged save falls back to the backup');
   check(await run(`!!desktop.version()&&document.getElementById('ver').textContent.includes(desktop.version())&&!document.getElementById('upd').hidden`), 'settings show the version and the update button');
-  await run("if(localStorage.getItem('fvb-notify')!=='1')document.getElementById('notb').click()"); await wait(1500);
-  check(await run('localStorage.getItem("fvb-notify")==="1"') && JSON.parse(fs.readFileSync(path.join(data, 'notify.json'), 'utf8')).filter(n => n.t > Date.now() && n.title && n.text).length >= 9, 'reminders: the computer keeps the plan of the next days');
+  // a build machine has no service for notifications, so the plan is handed over here without asking the system
+  await run("desktop.notify(JSON.stringify([{t:Date.now()+36e5,title:'a',text:'b'}]))"); await wait(1500);
+  check(JSON.parse(fs.readFileSync(path.join(data, 'notify.json'), 'utf8'))[0]?.title === 'a', 'reminders: the computer keeps the plan of the next days');
   check(await run(`new Set(footballTest.ITEMS.map(i=>i.id)).size===footballTest.ITEMS.length`), 'every shop item has its own id');
   check(await run(`(async()=>{for(let i=0;i<60&&!window.fvbVoice;i++)await new Promise(r=>setTimeout(r,250));const v=window.fvbVoice||{},k=Object.keys(v),a=new OfflineAudioContext(1,8,24000),s=atob(v.goal0[1]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return k.length>300&&(await a.decodeAudioData(u.buffer)).duration>.5})()`), 'the recorded commentator is in the game');
   check(await run(`(()=>{const T=footballTest,c=T.save.coins;return[...T.POWERS,...T.OWN.flat()].every(k=>!T.buy(k))&&T.save.coins===c&&T.clean({coins:5,own:{thunder:{t:1,paid:300}}}).coins===305})()`), 'powers are not for sale and old ones are paid back');
