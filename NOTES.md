@@ -1,3 +1,9 @@
+**Rusty Striker 5.5.1: Feet up, not floating**
+
+**Bug hunt**
+
+Some bugs have been laser beamed.
+
 **Rusty Striker 5.5.0: Come and play**
 
 - **Daily reminders.** The game asks once if it may remind you. One short note a day, two on Mondays: today's challenge, a quick match, your career, the new weekly tasks. Turn them off any time in Settings
