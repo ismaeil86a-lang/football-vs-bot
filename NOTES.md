@@ -1,3 +1,7 @@
+**Rusty Striker 5.7.1: A quiet start**
+
+- **The commentator starts switched off.** Switch him on in Settings. If you had picked him yourself, your choice stays
+
 **Rusty Striker 5.7.0: Your choice**
 
 - **The new player movements are now a switch in Settings, and it starts off.** The players move as they did before

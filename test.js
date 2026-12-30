@@ -223,6 +223,8 @@ async function together() { // two games on one network play one match
   await run("desktop.notify(JSON.stringify([{t:Date.now()+36e5,title:'a',text:'b'}]))"); await wait(1500);
   check(JSON.parse(fs.readFileSync(path.join(data, 'notify.json'), 'utf8'))[0]?.title === 'a', 'reminders: the computer keeps the plan of the next days');
   check(await run(`new Set(footballTest.ITEMS.map(i=>i.id)).size===footballTest.ITEMS.length`), 'every shop item has its own id');
+  check(await run(`!window.fvbVoice&&localStorage.getItem('fvb-cast')===null`), 'the commentator starts switched off');
+  await run(`document.getElementById('casb').click()`);
   check(await run(`(async()=>{for(let i=0;i<60&&!window.fvbVoice;i++)await new Promise(r=>setTimeout(r,250));const v=window.fvbVoice||{},k=Object.keys(v),a=new OfflineAudioContext(1,8,24000),s=atob(v.goal0[1]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return k.length>300&&(await a.decodeAudioData(u.buffer)).duration>.5})()`), 'the recorded commentator is in the game');
   check(await run(`(()=>{const T=footballTest,c=T.save.coins;return[...T.POWERS,...T.OWN.flat()].every(k=>!T.buy(k))&&T.save.coins===c&&T.clean({coins:5,own:{thunder:{t:1,paid:300}}}).coins===305})()`), 'powers are not for sale and old ones are paid back');
   if (process.argv[3] === '--online') { await run(press); check(/newest version/.test(await until(run, /newest|Could not|Download/, 60)), 'the update check says this is the newest version'); }
