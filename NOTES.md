@@ -1,3 +1,12 @@
+**Rusty Striker 5.7.0: Your choice**
+
+- **The new player movements are now a switch in Settings, and it starts off.** The players move as they did before
+- **What's new**, inside the game: what was added, changed and fixed. It opens once after an update, and from Settings
+
+**Bug hunt**
+
+Some bugs have been laser beamed.
+
 **Rusty Striker 5.6.1: A harder head**
 
 **Bug hunt**
