@@ -1,3 +1,9 @@
+**Rusty Striker 5.7.2: Feet on the ground**
+
+**Bug hunt**
+
+Some bugs have been laser beamed.
+
 **Rusty Striker 5.7.1: A quiet start**
 
 - **The commentator starts switched off.** Switch him on in Settings. If you had picked him yourself, your choice stays
